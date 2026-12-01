@@ -15,7 +15,16 @@ export const psuProfiles = {
 
 export function buildPSU(ctx, part) {
   if (!part) return null;
-  const p = psuProfiles[part.id] || { length: 140, width: 150, height: 86, modular: false, fanDiameter: 120, grille: 'wire', model: part.name };
+  const watts = Number(part.specs?.watts) || 650;
+  const derived = {
+    length: watts >= 1000 ? 180 : watts >= 850 ? 160 : 140,
+    width: 150, height: 86,
+    modular: watts >= 750 || /gold|platinum|modular|G5|PQ|PN/i.test(part.name),
+    fanDiameter: watts >= 1000 ? 135 : 120,
+    grille: /Corsair/i.test(part.brand) ? 'triangle' : /MSI/i.test(part.brand) ? 'hex-bars' : 'wire',
+    model: part.name,
+  };
+  const p = psuProfiles[part.id] || derived;
   const group = ctx.component('psu');
   group.userData.profile = part.id;
   group.userData.nominalDimensions = { length: p.length, width: p.width, height: p.height };

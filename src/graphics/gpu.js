@@ -38,10 +38,33 @@ function plate(parent, shape, thickness, position, material) {
   mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh); return mesh;
 }
 
+function deriveGpuProfile(part) {
+  const name = `${part.name} ${part.brand}`.toUpperCase();
+  const tdp = Number(part.specs?.tdp) || 180;
+  const fanCount = tdp >= 250 ? 3 : 2;
+  const fanDiameter = fanCount === 3 ? 87 : (tdp > 200 ? 96 : 90);
+  const thickness = tdp >= 320 ? 62 : tdp >= 250 ? 55 : tdp >= 180 ? 48 : 41;
+  const style = /ASUS/.test(name) ? (/PRIME/.test(name) ? 'asus-prime' : 'asus-dual')
+    : /GIGABYTE/.test(name) ? 'windforce'
+      : /MSI/.test(name) ? 'ventus-black'
+        : /PALIT/.test(name) ? 'palit-dual'
+          : /SAPPHIRE/.test(name) ? 'pulse'
+            : 'generic';
+  return {
+    length: Number(part.specs?.length) || (tdp >= 300 ? 300 : tdp >= 200 ? 265 : 240),
+    height: tdp >= 250 ? 126 : 120,
+    thickness, fanCount, fanDiameter, blades: fanCount === 3 ? 9 : 10,
+    powerType: tdp >= 300 ? '16pin' : '8pin',
+    powerCount: tdp >= 250 && tdp < 300 ? 2 : 1,
+    powerAt: 0.66, style,
+    pcbLength: Math.round((Number(part.specs?.length) || 250) * 0.72),
+  };
+}
+
 export function buildGPU(ctx, part) {
   if (!part) return null;
   const group = ctx.component('gpu');
-  const fallback = { length: part.specs.length || 240, height: 120, thickness: 42, powerType: '8pin', powerCount: 1, powerAt: 0.65, fanCount: part.specs.fans || 2, fanDiameter: 90, blades: 9, style: 'generic', pcbLength: 180 };
+  const fallback = deriveGpuProfile(part);
   const p = { ...fallback, ...gpuProfiles[part.id] };
   group.userData.profile = part.id;
   group.userData.nominalDimensions = [p.length, p.height, p.thickness];
@@ -126,6 +149,13 @@ export function buildGPU(ctx, part) {
     for (let i = 0; i < 5; i++) {
       ctx.tube(group, [[rear + 7, y - thickness + 0.8, z + 8 + i * 3], [rear + 48, y - thickness + 0.8, z + 5 + i * 3], [rear + 104, y - thickness + 0.8, z + 19 + i * 3]], 0.65, rib);
     }
+  } else if (p.style === 'asus-prime') {
+    const trim = ctx.mat('#c9ced3', 0.45, 0.42);
+    for (const side of [-1, 1]) ctx.box(group, [length - 30, 1.8, 1.4], [x, y - thickness + 0.6, centerZ + side * (height / 2 - 9)], trim, 0.5);
+    for (const fx of fanPositions) ctx.torus(group, p.fanDiameter * 0.5, 0.55, [x + fx, y - thickness + 0.7, centerZ], trim, 'y');
+  } else if (p.style === 'asus-dual') {
+    const trim = ctx.mat('#e6e9ec', 0.3, 0.5);
+    for (const side of [-1, 1]) ctx.box(group, [length * 0.34, 2.4, 1.6], [x + length * 0.18, y - thickness + 0.7, centerZ + side * (height / 2 - 10)], trim, 0.6);
   }
 
   // Perforated metal backplate, with a real pass-through region past the short PCB.

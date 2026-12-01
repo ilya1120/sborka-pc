@@ -30,15 +30,24 @@ export class PCScene {
     this.camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
     this.camera.position.set(6.1, 3.15, 8.6);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    // Weak laptops stutter at 2.5× density; the cap keeps the frame budget realistic.
-    const maxRatio = (navigator.hardwareConcurrency || 4) <= 4 ? 1.5 : 2;
+    // Уровень качества: слабые ноутбуки получают меньше пикселей, теней и свечения.
+    const params = new URLSearchParams(location.search);
+    const forced = params.get('quality');
+    this.quality = (forced === 'low' || forced === 'high') ? forced
+      : ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4) ? 'low' : 'high';
+    const maxRatio = this.quality === 'low' ? 1.25 : (navigator.hardwareConcurrency || 8) <= 4 ? 1.5 : 2;
     this.maxPixelRatio = maxRatio;
     this.renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1), maxRatio));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // Тени пересчитываются только при изменении модели, а не каждый кадр.
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.shadowFrames = 8;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.9;
+    this.renderer.info.autoReset = false;
     const studio = new RoomEnvironment();
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.environment = pmrem.fromScene(studio, 0.04);
@@ -58,6 +67,12 @@ export class PCScene {
     this.warningChip = document.createElement('div');
     this.warningChip.className = 'scene-warning';
     container.appendChild(this.warningChip);
+    this.statsEl = null;
+    if (new URLSearchParams(location.search).get('stats') === '1') {
+      this.statsEl = document.createElement('div');
+      this.statsEl.className = 'scene-stats';
+      container.appendChild(this.statsEl);
+    }
     this.partsRef = null;
     this.labelNodes = [];
     this.assembly = null;
@@ -85,7 +100,7 @@ export class PCScene {
     const key = new THREE.DirectionalLight(0xffffff, 2.4);
     key.position.set(3, 7, 5);
     key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.mapSize.set(this.quality === 'low' ? 1024 : 2048, this.quality === 'low' ? 1024 : 2048);
     key.shadow.camera.left = -5; key.shadow.camera.right = 5;
     key.shadow.camera.top = 6; key.shadow.camera.bottom = -5;
     key.shadow.normalBias = 0.005;
@@ -246,6 +261,19 @@ export class PCScene {
     return group;
   }
 
+  // Мелкие детали не отбрасывают тени: это вдвое сокращает проход теней без видимой разницы.
+  pruneShadowCasters() {
+    const sphere = new THREE.Sphere();
+    this.model.traverse(object => {
+      if (!object.isMesh || !object.castShadow) return;
+      const material = Array.isArray(object.material) ? object.material[0] : object.material;
+      if (material?.map || material?.alphaMap || material?.transparent) { object.castShadow = false; return; }
+      if (!object.geometry.boundingSphere) object.geometry.computeBoundingSphere();
+      sphere.copy(object.geometry.boundingSphere).applyMatrix4(object.matrixWorld);
+      if (sphere.radius < 0.05) object.castShadow = false;
+    });
+  }
+
   update(parts) {
     const changed = new Set(Object.keys(parts).filter(category => this.previousParts?.[category] !== parts[category]?.id));
     this.previousParts = Object.fromEntries(Object.entries(parts).map(([category, item]) => [category, item?.id]));
@@ -262,6 +290,7 @@ export class PCScene {
     this.inspectionPanels = [];
     if (this.assembly) this.finishAssembly(false);
     buildDetailedPC(this, parts);
+    this.pruneShadowCasters();
     this.applyInspection();
     this.prepareLabels();
     this.markCompatibility(parts);
@@ -276,6 +305,7 @@ export class PCScene {
       });
     }
     this.setPower(this.powered);
+    this.shadowFrames = Math.max(this.shadowFrames || 0, 24);
   }
 
   // Captions live in the DOM, so they stay crisp and never collide with the 3D geometry.
@@ -393,6 +423,7 @@ export class PCScene {
   tickAssembly(delta) {
     const state = this.assembly;
     if (!state) return;
+    this.shadowFrames = Math.max(this.shadowFrames || 0, 2);
     if (state.phase === 'pause') {
       state.timer += delta;
       if (state.timer > 0.22) { state.phase = 'move'; state.progress = 0; state.index += 1; state.timer = 0; this.announceStep(); }
@@ -443,10 +474,10 @@ export class PCScene {
     this.inspectionPanels.forEach(panel => { panel.visible = !this.exploded; });
     if (this.glass) this.glass.visible = !this.openSide && !this.exploded;
   }
-  setInspection(enabled) { this.exploded = enabled; this.applyInspection(); this.distanceTarget = enabled ? 1.34 : 1; }
+  setInspection(enabled) { this.exploded = enabled; this.applyInspection(); this.distanceTarget = enabled ? 1.34 : 1; this.shadowFrames = 48; }
   setPower(powered) { this.powered = powered; }
   setRGB(color, mode) { this.rgbColor = color; this.rgbMode = mode; }
-  setSide(open) { this.openSide = open; this.applyInspection(); }
+  setSide(open) { this.openSide = open; this.applyInspection(); this.shadowFrames = 12; }
   resetCamera() { this.camera.position.set(6.1, 3.15, 8.6); this.controls.target.set(0, -0.15, 0); this.controls.update(); }
   resize() {
     const { width, height } = this.container.getBoundingClientRect();
@@ -459,6 +490,8 @@ export class PCScene {
   animate() {
     const delta = Math.min(this.clock.getDelta(), 0.05);
     if (!this.onScreen || !this.tabVisible) return;
+    this.renderer.info.reset();
+    if (this.shadowFrames > 0) { this.renderer.shadowMap.needsUpdate = true; this.shadowFrames -= 1; }
     this.time += delta;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (this.assembly) this.tickAssembly(delta);
@@ -515,13 +548,24 @@ export class PCScene {
     this.trackFrameRate(delta);
   }
 
-  // One-way quality guard: at ~30 fps or below the renderer drops to 1× density.
+  // Один раз в полсекунды: FPS, число вызовов отрисовки и треугольников.
   trackFrameRate(delta) {
-    if (this.lowQuality) return;
-    this.frameTimes.push(delta);
-    if (this.frameTimes.length < 120) return;
-    const average = this.frameTimes.reduce((sum, value) => sum + value, 0) / this.frameTimes.length;
-    this.frameTimes.length = 0;
-    if (average > 0.032) { this.lowQuality = true; this.renderer.setPixelRatio(1); }
+    if (delta > 0) this.frameTimes.push(delta);
+    if (this.frameTimes.length >= 30) {
+      const average = this.frameTimes.reduce((sum, value) => sum + value, 0) / this.frameTimes.length;
+      this.frameTimes.length = 0;
+      this.fps = Math.round(1 / Math.max(average, 0.001));
+      const info = this.renderer.info.render;
+      this.container.dataset.fps = this.fps;
+      this.container.dataset.calls = info.calls;
+      this.container.dataset.triangles = info.triangles;
+      if (this.statsEl) this.statsEl.textContent = `${this.fps} fps · ${info.calls} draw calls · ${(info.triangles / 1000).toFixed(0)}k tris · ${this.quality}`;
+      if (!this.lowQuality && average > 0.032 && !this.frameAdapted) {
+        this.frameAdapted = true;
+        this.lowQuality = true;
+        this.renderer.setPixelRatio(1);
+        this.composer?.setPixelRatio(1);
+      }
+    }
   }
 }

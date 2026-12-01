@@ -389,6 +389,19 @@ h1 > span {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+.scene-stats {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  z-index: 4;
+  padding: 4px 8px;
+  border: 1px solid #2b4436;
+  border-radius: 6px;
+  background: #0d1412cc;
+  color: #9fe8c0;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
 .tool-button:hover,
 .tool-button[aria-pressed="true"] {
   border-color: var(--accent);

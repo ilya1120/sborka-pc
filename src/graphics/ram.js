@@ -28,10 +28,29 @@ function sideLabel(ctx, group, text, width, height, pos, color) {
   if (label) label.rotateZ(Math.PI/2);
 }
 
+function deriveRamProfile(part) {
+  const name = `${part.name} ${part.brand}`.toUpperCase();
+  const ddr5 = (part.specs?.memory || '').includes('DDR5');
+  const style = /KINGSTON/.test(name) ? 'beast'
+    : /PATRIOT/.test(name) && /STEEL/.test(name) ? 'steel'
+      : /PATRIOT/.test(name) && /VIPER/.test(name) ? 'venom'
+        : /A-DATA|ADATA/.test(name) ? 'd35'
+          : /AMD/.test(name) ? 'beast'
+            : 'beast';
+  return {
+    height: ddr5 ? 42 : 33,
+    thickness: ddr5 ? 7.4 : 7.1,
+    style,
+    rgb: Boolean(part.appearance?.rgb),
+    color: part.appearance?.color || '#272a2d',
+    label: part.brand || 'DDR',
+  };
+}
+
 export function buildRAM(ctx, part) {
   if (!part) return null;
   const group = ctx.component('ram');
-  const p = ramProfiles[part.id] || { height: 35, thickness: 7, style: 'beast', rgb: !!part.appearance?.rgb, color: part.appearance?.color || '#272a2d', label: part.brand || 'DDR' };
+  const p = ramProfiles[part.id] || deriveRamProfile(part);
   const b = ctx.layout.board, length = 133.35;
   const slots = Math.max(1, ctx.parts.motherboard?.specs.ram_slots || 4);
   const sticks = Math.min(part.specs.sticks || 2, slots);
