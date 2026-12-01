@@ -391,7 +391,7 @@ h1 > span {
 }
 .scene-stats {
   position: absolute;
-  left: 12px;
+  right: 12px;
   top: 10px;
   z-index: 4;
   padding: 4px 8px;

@@ -48,12 +48,12 @@ export class PCScene {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.9;
     this.renderer.info.autoReset = false;
-    const studio = new RoomEnvironment();
+    const studio = this.quality === 'low' ? new RoomEnvironment() : this.createStudioEnvironment();
     const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.environment = pmrem.fromScene(studio, 0.04);
+    this.environment = pmrem.fromScene(studio, 0.02);
     this.scene.environment = this.environment.texture;
-    this.scene.environmentIntensity = 0.4;
-    studio.dispose(); pmrem.dispose();
+    this.scene.environmentIntensity = this.quality === 'low' ? 0.4 : 0.62;
+    studio.dispose?.(); pmrem.dispose();
     container.appendChild(this.renderer.domElement);
     // Screen-space overlays: part captions for the exploded view, the assembly step chip and compatibility warning.
     this.labelsLayer = document.createElement('div');
@@ -109,9 +109,13 @@ export class PCScene {
     const rim = new THREE.DirectionalLight(0xb8cedf, 1.4);
     rim.position.set(-5, 3, -4);
     this.scene.add(rim);
-    const frontFill = new THREE.DirectionalLight(0xdfece6, 1.1);
+    const frontFill = new THREE.DirectionalLight(0xdfece6, 1.5);
     frontFill.position.set(-2, 1, 7);
     this.scene.add(frontFill);
+    // Мягкая подсветка внутрь корпуса: детали не тонут в тени под крышей.
+    this.innerLight = new THREE.PointLight(0xdff3ea, 1.1, 5.5, 2);
+    this.innerLight.position.set(0.1, 1.3, 0.5);
+    this.scene.add(this.innerLight);
     this.rgbLight = new THREE.PointLight(this.rgbColor, 0, 6, 2);
     this.rgbLight.position.set(0.3, 0.4, 1);
     this.scene.add(this.rgbLight);
@@ -261,6 +265,92 @@ export class PCScene {
     return group;
   }
 
+  // Студия с софтбоксами: даёт длинные блики на металле и отражения в стекле.
+  createStudioEnvironment() {
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#101619');
+    const panel = (width, height, depth, position, color, power) => {
+      const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(width, height, depth),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide }),
+      );
+      mesh.position.set(...position);
+      mesh.lookAt(0, 0, 0);
+      scene.add(mesh);
+    };
+    panel(7, 4.5, 0.4, [-6.5, 3, 5], '#ffffff', 3.2);
+    panel(3.5, 5.5, 0.4, [7, 3.5, -4], '#cfe3ff', 2.1);
+    panel(9, 1.2, 6, [0, 7, 0], '#ffffff', 1.4);
+    panel(12, 3, 0.4, [0, 1.5, -9], '#8fa5b3', 0.7);
+    panel(12, 3, 0.4, [0, -0.5, 9], '#9fb2bd', 0.5);
+    return scene;
+  }
+
+  // Процедурные карты неровностей: шлифованный металл и микрогеометрия пластика.
+  detailTextures() {
+    if (this._detail) return this._detail;
+    const size = 256;
+    const make = draw => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      draw(canvas.getContext('2d'));
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(3, 3);
+      return texture;
+    };
+    const rough = make(context => {
+      const image = context.createImageData(size, size);
+      for (let i = 0; i < image.data.length; i += 4) {
+        const value = 120 + Math.random() * 60;
+        image.data[i] = image.data[i + 1] = image.data[i + 2] = value;
+        image.data[i + 3] = 255;
+      }
+      context.putImageData(image, 0, 0);
+      context.globalAlpha = 0.3;
+      context.strokeStyle = '#ffffff';
+      for (let y = 0; y < size; y += 2) {
+        context.beginPath(); context.moveTo(0, y + Math.random()); context.lineTo(size, y + Math.random()); context.stroke();
+      }
+    });
+    const normal = make(context => {
+      const image = context.createImageData(size, size);
+      const height = (x, y) => 0.5 + 0.5 * Math.sin(x * 0.7 + Math.cos(y * 0.9));
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const dx = height(x + 1, y) - height(x - 1, y);
+        const dy = height(x, y + 1) - height(x, y - 1);
+        const index = (y * size + x) * 4;
+        image.data[index] = 128 + dx * 90;
+        image.data[index + 1] = 128 + dy * 90;
+        image.data[index + 2] = 255;
+        image.data[index + 3] = 255;
+      }
+      context.putImageData(image, 0, 0);
+    });
+    this._detail = { rough, normal };
+    return this._detail;
+  }
+
+  applyDetailMaps() {
+    if (this.quality === 'low') return;
+    const { rough, normal } = this.detailTextures();
+    this.model.traverse(object => {
+      if (!object.isMesh) return;
+      const material = object.material;
+      if (!material || Array.isArray(material) || !material.isMeshStandardMaterial) return;
+      if (material.map || material.alphaMap || material.transparent) return;
+      if (material.roughnessMap || material.normalMap) return;
+      if (material.metalness > 0.55) {
+        material.roughnessMap = rough;
+        material.roughness = Math.min(material.roughness, 0.42);
+      } else if (material.metalness < 0.2) {
+        material.normalMap = normal;
+        material.normalScale = new THREE.Vector2(0.18, 0.18);
+      } else return;
+      material.needsUpdate = true;
+    });
+  }
+
   // Мелкие детали не отбрасывают тени: это вдвое сокращает проход теней без видимой разницы.
   pruneShadowCasters() {
     const sphere = new THREE.Sphere();
@@ -291,6 +381,7 @@ export class PCScene {
     if (this.assembly) this.finishAssembly(false);
     buildDetailedPC(this, parts);
     this.pruneShadowCasters();
+    this.applyDetailMaps();
     this.applyInspection();
     this.prepareLabels();
     this.markCompatibility(parts);
