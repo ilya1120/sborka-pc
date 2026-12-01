@@ -8,7 +8,14 @@ const finite = (value, fallback) => Number.isFinite(Number(value)) && Number(val
 export function getLayout(parts) {
   const known = chassisProfiles[parts.case?.id];
   const ap201 = /ap201/.test(parts.case?.id || '');
-  const cp = known || { D: finite(parts.case?.specs.depth, 405), W: finite(parts.case?.specs.width, 210), H: finite(parts.case?.specs.height, 425), front: 'mesh', fans: 3, rearFans: 1, slots: 4 };
+  const forms = parts.case?.specs?.forms || [];
+  const cp = known || {
+    D: finite(parts.case?.specs.depth, 405), W: finite(parts.case?.specs.width, 210), H: finite(parts.case?.specs.height, 425),
+    front: 'mesh', fans: finite(parts.case?.specs.fans, 3), rearFans: 1,
+    slots: forms.includes('ATX') || forms.includes('E-ATX') ? 7 : 4,
+    side: /tg|glass|стекл/i.test(parts.case?.name || '') || parts.case?.appearance?.rgb ? 'glass' : 'mesh',
+    io: 'generic',
+  };
   const base = -210;
   const chassis = { ...cp, D: cp.D, W: cp.W, H: cp.H, base, shellBase: base + 18, top: base + cp.H, rear: -cp.D / 2, front: cp.D / 2, ap201, profile: cp };
   const bp = motherboardProfiles[parts.motherboard?.id] || { width: 244, height: 244, cpuX: 102, cpuY: 76, ramX: 167, ramTop: 19, pcieY: 138, atxX: 230, atxY: 90, epsX: 36, epsY: 8 };

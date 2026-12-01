@@ -36,3 +36,37 @@ test('Превышение габаритов и мощности обнаруж
   assert.ok(issues.some(issue => issue.includes('длиннее')));
   assert.ok(issues.some(issue => issue.includes('более мощный')));
 });
+
+test('Длина блока питания проверяется по ограничению корпуса', () => {
+  const parts = selectedProducts(defaultBuild, initialProducts);
+  const chassis = { ...parts.case, specs: { ...parts.case.specs, max_psu: 140 } };
+  const psu = { ...parts.psu, specs: { ...parts.psu.specs, length: 180 } };
+  assert.ok(checkCompatibility({ ...parts, case: chassis, psu }).some(issue => issue.includes('длиннее, чем допускает корпус')));
+  const fits = { ...psu, specs: { ...psu.specs, length: 140 } };
+  assert.ok(!checkCompatibility({ ...parts, case: chassis, psu: fits }).some(issue => issue.includes('длиннее, чем допускает')));
+});
+
+test('Накопитель проверяется на наличие нужного разъёма у платы', () => {
+  const parts = selectedProducts(defaultBuild, initialProducts);
+  const sata = { ...parts.storage, specs: { ...parts.storage.specs, interface: 'SATA' } };
+  const board = { ...parts.motherboard, specs: { ...parts.motherboard.specs, sata_ports: 0 } };
+  assert.ok(checkCompatibility({ ...parts, storage: sata, motherboard: board }).some(issue => issue.includes('портов SATA')));
+  const nvme = { ...parts.storage, specs: { ...parts.storage.specs, interface: 'M.2 NVMe' } };
+  const noM2 = { ...parts.motherboard, specs: { ...parts.motherboard.specs, m2_slots: 0 } };
+  assert.ok(checkCompatibility({ ...parts, storage: nvme, motherboard: noM2 }).some(issue => issue.includes('слота M.2')));
+});
+
+test('Тип памяти сверяется и с процессором, а не только с платой', () => {
+  const parts = selectedProducts(defaultBuild, initialProducts);
+  const cpu = { ...parts.cpu, specs: { ...parts.cpu.specs, memory: 'DDR5' } };
+  const board = { ...parts.motherboard, specs: { ...parts.motherboard.specs, memory: 'DDR4' } };
+  const ram = { ...parts.ram, specs: { ...parts.ram.specs, memory: 'DDR4' } };
+  assert.ok(checkCompatibility({ ...parts, cpu, motherboard: board, ram }).some(issue => issue.includes('не поддерживается процессором')));
+});
+
+test('Новые ATX-корпуса принимают ATX-платы из того же каталога', () => {
+  const atxCase = initialProducts.find(item => item.id === 'case-zalman-t8');
+  const atxBoard = initialProducts.find(item => item.id === 'mb-msi-mag-b550-tomahawk');
+  assert.ok(atxCase && atxBoard);
+  assert.ok(atxCase.specs.forms.includes(atxBoard.specs.form));
+});

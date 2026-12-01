@@ -1,19 +1,18 @@
-name: Update DNS prices
+name: Sync catalogue prices
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 */6 * * *'
+    # Раз в сутки в 03:15 UTC: цены сверяются с карточками Ситилинка.
+    - cron: '15 3 * * *'
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: dns-prices
+  group: prices
   cancel-in-progress: false
 jobs:
-  update:
-    # Переменная включает расписание после настройки ключей и прямых ссылок DNS.
-    if: vars.DNS_PRICE_SYNC_ENABLED == 'true'
+  sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,7 +20,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/update-prices.js
-        env:
-          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Сверить цены
+        run: node scripts/sync-prices.js
+      - name: Закоммитить изменения
+        run: |
+          git add src/prices.json
+          if git diff --cached --quiet; then
+            echo "Цены не изменились, коммит не нужен."
+            exit 0
+          fi
+          git config user.name "price-sync-bot"
+          git config user.email "price-sync-bot@users.noreply.github.com"
+          git commit -m "Sync catalogue prices from Citilink"
+          git push

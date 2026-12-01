@@ -1,5 +1,7 @@
 import { additionalProducts } from './catalog-expansion.js';
 import { catalogExpansion80 } from './catalog-expansion-80.js';
+import { catalogExpansion2 } from './catalog-expansion-2.js';
+import priceSync from './prices.json' with { type: 'json' };
 
 export const categories = [
   { id: 'cpu', name: 'Процессор', short: 'CPU', icon: 'cpu' },
@@ -49,7 +51,15 @@ export const initialProducts = [
   product('cooler-ak400', 'cooler', 'DeepCool AK400', 'DeepCool', 2990, 'Башенный кулер с алюминиевым радиатором и чёрным вентилятором.', { sockets: ['AM5', 'LGA1700'], height: 155, cooling_watts: 180, tdp: 4 }, { color: '#30363a' }),
   ...additionalProducts,
   ...catalogExpansion80,
-];
+  ...catalogExpansion2,
+].map(withSyncedPrice);
+
+// Цены из src/prices.json (ежемесячная сверка с магазином) важнее демонстрационных.
+function withSyncedPrice(item) {
+  const entry = priceSync?.prices?.[item.id];
+  if (!entry || !Number.isFinite(entry.price) || entry.price <= 0) return item;
+  return { ...item, price: entry.price, price_source: entry.source || 'Citilink', price_updated_at: entry.checkedAt || null };
+}
 
 export const defaultBuild = Object.fromEntries(categories.map(category => [
   category.id,

@@ -322,7 +322,7 @@ export class PCScene {
       list.forEach((entry, index) => { entry.lx = x; entry.ly = start + step * index; });
     };
     layout(columns.left, Math.min(118, width * 0.24));
-    layout(columns.right, Math.max(width - Math.min(252, width * 0.38), width * 0.62));
+    layout(columns.right, Math.max(width - Math.min(300, width * 0.42), width * 0.58));
     entries.forEach(({ node, x, y, lx, ly }) => {
       node.style.transform = `translate(-50%, -50%) translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
       node.classList.remove('is-hidden');

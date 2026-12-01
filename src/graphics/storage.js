@@ -13,7 +13,9 @@ export const storageProfiles = {
 export function buildStorage(ctx, part) {
   if(!part) return null;
   const group=ctx.component('storage');
-  const p=storageProfiles[part.id] || {type:part.specs.interface==='SATA'?'hdd':'nvme',length:80,width:22,height:2.4,pcb:'#26312c',label:'#282b2e',ink:'#ddd',text:part.name,brand:part.brand};
+  const p=storageProfiles[part.id] || (part.specs.interface==='SATA'
+    ? {type:'sata-ssd',length:100,width:69.85,height:7,pcb:'#26312c',label:'#282b2e',ink:'#ddd',accent:'#3d454b',text:part.name,brand:part.brand}
+    : {type:'nvme',length:80,width:22,height:2.4,pcb:'#26312c',label:'#282b2e',ink:'#ddd',accent:'#3d454b',text:part.name,brand:part.brand});
   group.userData.profile=part.id; group.userData.nominalDimensions=[p.length,p.width,p.height];
   const black=ctx.mat('#151a1d',.15,.67), gold=ctx.mat('#b69a51',.76,.32), steel=ctx.mat('#a8b0b6',.84,.32);
   if(p.type==='nvme') {
@@ -54,7 +56,7 @@ export function buildStorage(ctx, part) {
     for(const xx of [-1,1]) for(const zz of [-1,1]) ctx.screw(group,[x+xx*(p.length/2-7),y+p.height/2+2,z+zz*(p.width/2-7)],'y',2.1,'hex');
     ctx.screw(group,[x+40,y+p.height/2+3,z-28],'y',1.7);
     ctx.box(group,[86,.12,76],[x-13,y+p.height/2+2.1,z],ctx.mat('#e0e2df',.03,.9),2);
-    ctx.box(group,[86,.13,15],[x-13,y+p.height/2+2.22,z-27],ctx.mat(p.accent,.08,.7),1);
+    ctx.box(group,[86,.13,15],[x-13,y+p.height/2+2.22,z-27],ctx.mat(p.accent || '#3d454b',.08,.7),1);
     ctx.label(group,p.brand,46,9,[x-21,y+p.height/2+2.34,z-26],'#fff','y');
     ctx.label(group,p.text,70,9,[x-13,y+p.height/2+2.34,z-3],'#252a2d','y');
     ctx.label(group,'SATA  6 Gb/s',46,5,[x-18,y+p.height/2+2.34,z+17],'#555b5c','y');

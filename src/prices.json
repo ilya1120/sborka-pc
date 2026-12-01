@@ -1,0 +1,840 @@
+{
+ "updatedAt": "2026-12-01T20:51:49.221Z",
+ "source": "Citilink",
+ "prices": {
+  "mb-gigabyte-b650-eagle-ax": {
+   "price": 14500,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b650-eagle-ax-socketam5-amd-b650-4xddr5-at-2001003/",
+   "checkedAt": "2026-12-01T20:43:35.874Z"
+  },
+  "mb-msi-b850-tomahawk": {
+   "price": 25550,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-msi-mag-b850-tomahawk-wifi-socket-am5-amd-b850-4xdd-2159219/",
+   "checkedAt": "2026-12-01T20:43:35.487Z"
+  },
+  "mb-asus-h610m-k-d4": {
+   "price": 7060,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-asus-prime-h610m-k-d4-lga-1700-intel-h610-matx-ret-1669380/",
+   "checkedAt": "2026-12-01T20:43:36.134Z"
+  },
+  "mb-msi-h610m-e-ddr4": {
+   "price": 5970,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-msi-pro-h610m-e-ddr4-lga-1700-intel-h610-matx-ret-1845409/",
+   "checkedAt": "2026-12-01T20:43:36.369Z"
+  },
+  "cpu-r5-9600x": {
+   "price": 17990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-9600x-am5-100-000001405-3-9ghz-amd-radeon-oem-2052992/",
+   "checkedAt": "2026-12-01T20:43:26.116Z"
+  },
+  "cpu-i5-13400f": {
+   "price": 13990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-intel-core-i5-13400f-lga-1700-oem-cm8071504821107-srmbg-1901395/",
+   "checkedAt": "2026-12-01T20:43:26.145Z"
+  },
+  "cpu-r5-7500f": {
+   "price": 12990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-7500f-am5-oem-100-000000597-2005596/",
+   "checkedAt": "2026-12-01T20:43:26.347Z"
+  },
+  "cpu-i3-14100": {
+   "price": 11990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-intel-core-i3-14100-lga-1700-oem-cm8071505092206-srmx1-2003112/",
+   "checkedAt": "2026-12-01T20:43:26.637Z"
+  },
+  "mb-gigabyte-b760m-ds3h-d4": {
+   "price": 9190,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b760m-ds3h-ddr4-lga-1700-intel-b760-matx-r-1884428/",
+   "checkedAt": "2026-12-01T20:43:26.856Z"
+  },
+  "mb-asus-b760m-k-d4": {
+   "price": 9320,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-asus-prime-b760m-k-d4-lga-1700-intel-b760-matx-ret-1897344/",
+   "checkedAt": "2026-12-01T20:43:26.902Z"
+  },
+  "ram-kingston-beast-64-5200": {
+   "price": 129990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-2x32gb-5200mhz-kingston-kf552c40bb2k2-64-fury-beast-black-2126652/",
+   "checkedAt": "2026-12-01T20:43:28.161Z"
+  },
+  "ssd-samsung-990-evo-plus": {
+   "price": 23990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-samsung-pcie-4-0-x4-1tb-mz-v9s1t0bw-990-evo-plus-m-2-228-2078474/",
+   "checkedAt": "2026-12-01T20:43:29.207Z"
+  },
+  "ssd-kingston-nv3": {
+   "price": 15990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-1tb-snv3s-1000g-nv3-m-2-2280-2054925/",
+   "checkedAt": "2026-12-01T20:43:29.396Z"
+  },
+  "hdd-seagate-barracuda-2tb": {
+   "price": 14990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/zhestkii-disk-seagate-barracuda-st2000dm008-2tb-hdd-sata-iii-3-5-1187869/",
+   "checkedAt": "2026-12-01T20:43:29.747Z"
+  },
+  "psu-msi-a650bn": {
+   "price": 5500,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-msi-atx-650w-mag-a650bn-80-bronze-20-4pin-apfc-120mm-fan-2065113/",
+   "checkedAt": "2026-12-01T20:43:29.953Z"
+  },
+  "psu-seasonic-bc850": {
+   "price": 7350,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-seasonic-atx-850w-core-bc-850-80-bronze-20-4pin-apfc-120-2161135/",
+   "checkedAt": "2026-12-01T20:43:30.479Z"
+  },
+  "psu-chieftec-bdf750c": {
+   "price": 7100,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-chieftec-proton-bdf-750c-750vt-140mm-chernyi-retail-1683871/",
+   "checkedAt": "2026-12-01T20:43:30.674Z"
+  },
+  "case-deepcool-cc360": {
+   "price": 4005,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-deepcool-cc360-argb-chernyi-bez-bp-atx-8x120mm-5x140mm-1xusb2-0-2024051/",
+   "checkedAt": "2026-12-01T20:43:31.180Z"
+  },
+  "case-deepcool-ch370": {
+   "price": 5910,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-matx-deepcool-ch370-mini-tower-bez-bp-chernyi-ch370-black-1800413/",
+   "checkedAt": "2026-12-01T20:43:31.212Z"
+  },
+  "case-asus-ap201-white": {
+   "price": 11070,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-asus-prime-ap201-belyi-bez-bp-matx-2xusb3-1-audio-bott-psu-2017538/",
+   "checkedAt": "2026-12-01T20:43:31.497Z"
+  },
+  "cooler-deepcool-ag200": {
+   "price": 900,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag200-92mm-ret-1973492/",
+   "checkedAt": "2026-12-01T20:43:32.222Z"
+  },
+  "cooler-id-se224xts": {
+   "price": 1900,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-id-cooling-se-224-xts-120mm-ret-1896511/",
+   "checkedAt": "2026-12-01T20:43:32.287Z"
+  },
+  "cooler-id-se214xt": {
+   "price": 1450,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-id-cooling-se-214-xt-basic-120mm-ret-2006260/",
+   "checkedAt": "2026-12-01T20:43:32.504Z"
+  },
+  "cpu-r5-5500": {
+   "price": 9390,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-5500-am4-oem-100-000000457-1901493/",
+   "checkedAt": "2026-12-01T20:43:32.839Z"
+  },
+  "cpu-r5-5600": {
+   "price": 10990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-5600-am4-oem-100-000000927-1970792/",
+   "checkedAt": "2026-12-01T20:43:33.177Z"
+  },
+  "cpu-r7-5700x": {
+   "price": 14840,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-7-5700x-am4-oem-100-000000926-1901517/",
+   "checkedAt": "2026-12-01T20:43:33.366Z"
+  },
+  "cpu-r9-7900x": {
+   "price": 34990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-9-7900x-am5-oem-100-000000589-1875236/",
+   "checkedAt": "2026-12-01T20:43:33.395Z"
+  },
+  "cpu-i3-12100f": {
+   "price": 9550,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-intel-core-i3-12100f-lga-1700-oem-cm8071504651013-srl63-1779456/",
+   "checkedAt": "2026-12-01T20:43:33.807Z"
+  },
+  "cpu-i5-14400f": {
+   "price": 13990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-intel-core-i5-14400f-lga-1700-oem-cm8071504821113-srn47-2007367/",
+   "checkedAt": "2026-12-01T20:43:33.862Z"
+  },
+  "cpu-i7-14700kf": {
+   "price": 34990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-intel-core-i7-14700kf-lga-1700-oem-cm8071504820722-srn3y-1986132/",
+   "checkedAt": "2026-12-01T20:43:34.222Z"
+  },
+  "cpu-i9-14900k": {
+   "price": 50990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-intel-core-i9-14900k-lga-1700-oem-cm8071505094017-srn48-1986133/",
+   "checkedAt": "2026-12-01T20:43:34.381Z"
+  },
+  "mb-asus-b550m-k": {
+   "price": 8250,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-asus-prime-b550m-k-socketam4-amd-b550-matx-ret-1384319/",
+   "checkedAt": "2026-12-01T20:43:34.435Z"
+  },
+  "mb-gigabyte-b550m-k": {
+   "price": 7450,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b550m-k-socketam4-amd-b550-matx-ret-1896764/",
+   "checkedAt": "2026-12-01T20:43:34.967Z"
+  },
+  "ram-kingston-fury-beast-32-гб-ddr5-kf564c32b": {
+   "price": 73990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6400mhz-kingston-kf564c32bweak2-32-fury-beast-rgb-r-2024698/",
+   "checkedAt": "2026-12-01T20:43:36.946Z"
+  },
+  "cpu-r5-8600g": {
+   "price": 15990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-5-8600g-am5-oem-100-000001237-2005599/",
+   "checkedAt": "2026-12-01T20:43:36.954Z"
+  },
+  "cpu-r7-8700f": {
+   "price": 13990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/processor-amd-ryzen-7-8700f-am5-100-000001590-4-1ghz-oem-2053670/",
+   "checkedAt": "2026-12-01T20:43:36.983Z"
+  },
+  "ram-kingston-fury-beast-128-гб-ddr5-kf556c40": {
+   "price": 356470,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-4x32gb-5600mhz-kingston-kf556c40bwak4-128-fury-beast-rgb-r-2024825/",
+   "checkedAt": "2026-12-01T20:43:37.462Z"
+  },
+  "ram-kingston-fury-beast-black-expo-64-гб-ddr": {
+   "price": 129990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-2x32gb-5200mhz-kingston-kf552c40bb2k2-64-fury-beast-black-2126652/",
+   "checkedAt": "2026-12-01T20:43:37.504Z"
+  },
+  "ram-kingston-fury-beast-64-гб-ddr5-kf552c40b": {
+   "price": 139990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-kingston-fury-beast-kf552c40bbak2-64-ddr5-2x-32gb-2000444/",
+   "checkedAt": "2026-12-01T20:43:37.561Z"
+  },
+  "ram-kingston-fury-beast-32-гб-ddr5-kf560c30b": {
+   "price": 101540,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6000mhz-kingston-kf560c30bwek2-32-fury-beast-rtl-pc-2024553/",
+   "checkedAt": "2026-12-01T20:43:38.043Z"
+  },
+  "ram-digma-32-гб-ddr5": {
+   "price": 47990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-digma-ddr5-1x-32gb-4800mgc-dlya-noutbukov-so-dimm-2005544/",
+   "checkedAt": "2026-12-01T20:43:38.073Z"
+  },
+  "ram-patriot-viper-xtreme-5-32-гб-ddr5-pvxr53": {
+   "price": 65140,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6400mhz-patriot-pvxr532g64c32km-viper-xtreme-5-rgb-2067797/",
+   "checkedAt": "2026-12-01T20:43:38.150Z"
+  },
+  "ram-kingston-fury-beast-white-expo-32-гб-ddr": {
+   "price": 76910,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6000mhz-kingston-kf560c36bwe2ak2-32-fury-beast-whit-2071793/",
+   "checkedAt": "2026-12-01T20:43:38.616Z"
+  },
+  "ram-kingston-valueram-32-гб-ddr5-kvr56s46bd8": {
+   "price": 62990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-kingston-valueram-kvr56s46bd8-32-ddr5-1x-32gb-5600-2001533/",
+   "checkedAt": "2026-12-01T20:43:38.708Z"
+  },
+  "ram-patriot-viper-elite-5-ultra-64-гб-ddr5-v": {
+   "price": 169990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-2x32gb-6000mhz-patriot-veu564g6028k-viper-elite-5-ultra-rt-2122559/",
+   "checkedAt": "2026-12-01T20:43:38.975Z"
+  },
+  "gpu-afox-gtx-1650": {
+   "price": 24520,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-afox-pci-e-3-0-gtx1650-nv-gtx1650-4gb-128bit-gddr6-1410-120-2175213/",
+   "checkedAt": "2026-12-01T20:43:39.224Z"
+  },
+  "gpu-gigabyte-rx-7600-gaming-oc-8gd": {
+   "price": 55750,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-gigabyte-amd-radeon-rx-7600-gv-r76gaming-oc-8gd-8gb-gaming-1930100/",
+   "checkedAt": "2026-12-01T20:43:39.300Z"
+  },
+  "gpu-gigabyte-rtx-3060-gaming-oc-12gd": {
+   "price": 54500,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-gigabyte-nvidia-geforce-rtx-3060-gv-n3060gaming-oc-12gd-2-0-1531394/",
+   "checkedAt": "2026-12-01T20:43:39.509Z"
+  },
+  "gpu-palit-rtx-3060-infinity-2": {
+   "price": 50800,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-palit-pci-e-4-0-pa-rtx3060-infinity-2-oc-nv-rtx3060-12gb-19-2192810/",
+   "checkedAt": "2026-12-01T20:43:40.482Z"
+  },
+  "gpu-biostar-rtx-3060-nvidia": {
+   "price": 62600,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-biostar-pci-e-rtx3060-12gb-nv-rtx3060-12gb-128bit-gddr6-132-2095796/",
+   "checkedAt": "2026-12-01T20:43:40.534Z"
+  },
+  "gpu-afox-rtx-3060ti": {
+   "price": 46700,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-afox-pci-e-4-0-af3060ti-8192d6-nv-rtx3060ti-8gb-256bit-gddr-2241803/",
+   "checkedAt": "2026-12-01T20:43:40.648Z"
+  },
+  "sto-kingspec-xf-1tb-1-тб": {
+   "price": 17860,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ssd-nakopitel-kingspec-xf-1tb-1tb-m-2-2280-pcie-4-0-x4-nvme-1742088/",
+   "checkedAt": "2026-12-01T20:43:41.153Z"
+  },
+  "sto-patriot-pv563hp1tbm28h-1-тб": {
+   "price": 32200,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-patriot-pcie-5-0-x4-1tb-pv563hp1tbm28h-pv563-m-2-2280-2234098/",
+   "checkedAt": "2026-12-01T20:43:41.487Z"
+  },
+  "sto-patriot-p320-p320p1tbm28-1-тб": {
+   "price": 16990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-patriot-pcie-3-0-x4-1tb-p320p1tbm28-p320-m-2-2280-2058797/",
+   "checkedAt": "2026-12-01T20:43:41.577Z"
+  },
+  "sto-patriot-viper-vp4300-lite-vp4300l1tbm28h": {
+   "price": 18970,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ssd-nakopitel-patriot-viper-vp4300-lite-vp4300l1tbm28h-1tb-m-2-2280-pc-1981327/",
+   "checkedAt": "2026-12-01T20:43:42.014Z"
+  },
+  "sto-crucial-p310-1-тб": {
+   "price": 21000,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-crucial-pcie-4-0-x4-1tb-ct1000p310ssd2-p310-m-2-2230-2130536/",
+   "checkedAt": "2026-12-01T20:43:42.090Z"
+  },
+  "sto-patriot-p300-p300p1tbm28-1-тб": {
+   "price": 16060,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ssd-nakopitel-patriot-p300-p300p1tbm28-1tb-m-2-2280-pcie-3-0-x4-nvme-1390077/",
+   "checkedAt": "2026-12-01T20:43:42.121Z"
+  },
+  "sto-a-data-legend-900-pro-sleg-900p-1tcs-1-т": {
+   "price": 17990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-a-data-pcie-4-0-x4-1tb-sleg-900p-1tcs-legend-900-pro-m-2-2101465/",
+   "checkedAt": "2026-12-01T20:43:42.659Z"
+  },
+  "sto-agi-ai818-agi1t0g43ai818-1-тб": {
+   "price": 17990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-agi-pcie-4-0-x4-1tb-agi1t0g43ai818-ai818-m-2-2280-2161025/",
+   "checkedAt": "2026-12-01T20:43:43.072Z"
+  },
+  "sto-crucial-p510-1-тб": {
+   "price": 27990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-crucial-pcie-4-0-x4-1tb-ct1000p510ssd8-p510-m-2-2280-2125771/",
+   "checkedAt": "2026-12-01T20:43:43.281Z"
+  },
+  "sto-netac-nt01nv3000q-1t0-e4x-1-тб": {
+   "price": 16990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-netac-pcie-3-0-x4-1tb-nt01nv3000q-1t0-e4x-m-2-2280-2141513/",
+   "checkedAt": "2026-12-01T20:43:43.298Z"
+  },
+  "psu-bloody-bd-ps650b-650-вт": {
+   "price": 3990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-bloody-atx-650w-bd-ps650b-80-bronze-20-4pin-apfc-120mm-f-2043705/",
+   "checkedAt": "2026-12-01T20:43:43.583Z"
+  },
+  "psu-formula-fv-650gm-gen-5-650-вт": {
+   "price": 5220,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-formula-atx-650w-fv-650gm-gen-5-80-gold-20-4pin-apfc-120-2151618/",
+   "checkedAt": "2026-12-01T20:43:43.805Z"
+  },
+  "psu-thermaltake-litepower-650-вт": {
+   "price": 3800,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-thermaltake-lt-650p-650vt-120mm-chernyi-retail-ps-ltp-06-305161/",
+   "checkedAt": "2026-12-01T20:43:44.217Z"
+  },
+  "psu-deepcool-pf650-650-вт": {
+   "price": 3950,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-pf650-80-white-20-4pin-apfc-120mm-fan-2091601/",
+   "checkedAt": "2026-12-01T20:43:44.286Z"
+  },
+  "psu-formula-fv-650bd-650-вт": {
+   "price": 3730,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-formula-atx-550w-fv-650bd-80-bronze-20-4pin-apfc-120mm-f-2151563/",
+   "checkedAt": "2026-12-01T20:43:44.395Z"
+  },
+  "psu-formula-fv-650wd-650-вт": {
+   "price": 3200,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-formula-atx-650w-fv-650wd-80-white-20-4pin-apfc-120mm-fa-2151250/",
+   "checkedAt": "2026-12-01T20:43:44.809Z"
+  },
+  "psu-digma-dpsu-650w-650-вт": {
+   "price": 2590,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-digma-atx-650w-dpsu-650w-20-4pin-120mm-fan-4xsata-rtl-2088011/",
+   "checkedAt": "2026-12-01T20:43:44.862Z"
+  },
+  "psu-chieftec-compact-csn-650c-650-вт": {
+   "price": 9070,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-chieftech-atx-650w-compact-csn-650c-80-gold-24-4-4pin-ap-1737339/",
+   "checkedAt": "2026-12-01T20:43:45.075Z"
+  },
+  "psu-deepcool-gamerstorm-pn650m-650-вт": {
+   "price": 8150,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-gamerstorm-pn650m-80-gold-20-4pin-apfc-2159052/",
+   "checkedAt": "2026-12-01T20:43:45.452Z"
+  },
+  "psu-digma-dpsu-650w-wh-650-вт": {
+   "price": 2790,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-digma-atx-650w-dpsu650w-wh-80-plus-white-20-4pin-apfc-12-2067723/",
+   "checkedAt": "2026-12-01T20:43:45.476Z"
+  },
+  "cse-bloody-bd-cc109-atx": {
+   "price": 7290,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-bloody-bd-cc109-chernyi-bez-bp-atx-5x120mm-2xusb2-0-1xusb3-0-au-2045977/",
+   "checkedAt": "2026-12-01T20:43:45.677Z"
+  },
+  "cse-lian-li-lancool-iii-rgb-atx": {
+   "price": 14300,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-lian-li-lancool-iii-rgb-midi-tower-bez-bp-chernyi-g99-lan3r-2008163/",
+   "checkedAt": "2026-12-01T20:43:45.999Z"
+  },
+  "cse-zalman-t6-atx": {
+   "price": 3080,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-zalman-zm-t6-midi-tower-bez-bp-chernyi-1136754/",
+   "checkedAt": "2026-12-01T20:43:46.390Z"
+  },
+  "cse-lian-li-lancool-216-без-rgb-atx": {
+   "price": 9900,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-lian-li-lancool-216-bez-rgb-midi-tower-bez-bp-chernyi-g99-l-2008408/",
+   "checkedAt": "2026-12-01T20:43:46.482Z"
+  },
+  "cse-zalman-s3-atx": {
+   "price": 4080,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-zalman-s3-midi-tower-bez-bp-chernyi-s3-black-1112926/",
+   "checkedAt": "2026-12-01T20:43:46.513Z"
+  },
+  "cse-lian-li-o11-dynamic-evo-rgb-atx": {
+   "price": 17300,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-lian-li-o11-dynamic-evo-rgb-chernyi-bez-bp-atx-8x120mm-5x140mm-2015492/",
+   "checkedAt": "2026-12-01T20:43:46.932Z"
+  },
+  "cse-formula-crystal-z7-pa-e-atx": {
+   "price": 7910,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-formula-crystal-z7-pa-chernyi-bez-bp-atx-5x120mm-1xusb3-0-1xusb-2141941/",
+   "checkedAt": "2026-12-01T20:43:47.130Z"
+  },
+  "cse-lian-li-lancool-iii-atx": {
+   "price": 15000,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-lian-li-lancool-iii-full-tower-bez-bp-chernyi-g99-lan3x-00-2008103/",
+   "checkedAt": "2026-12-01T20:43:47.589Z"
+  },
+  "cse-zalman-n4-rev-1-atx": {
+   "price": 4680,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-zalman-n4-rev-1-midi-tower-bez-bp-chernyi-n4-rev-1-black-1917413/",
+   "checkedAt": "2026-12-01T20:43:47.607Z"
+  },
+  "cse-digma-dcc-md301-atx": {
+   "price": 2490,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-digma-dcc-md301-chernyi-bez-bp-atx-2xusb2-0-audio-2018277/",
+   "checkedAt": "2026-12-01T20:43:47.661Z"
+  },
+  "clr-deepcool-ak400": {
+   "price": 2150,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ak400-120mm-ret-1999698/",
+   "checkedAt": "2026-12-01T20:43:48.221Z"
+  },
+  "clr-deepcool-assassin-iv": {
+   "price": 6473,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-assassin-iv-soc-am5-am4-1151-12-2023049/",
+   "checkedAt": "2026-12-01T20:43:48.250Z"
+  },
+  "clr-pccooler-r400": {
+   "price": 1350,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-pccooler-r400-bk-soc-am5-am4-1151-1200-1-2055162/",
+   "checkedAt": "2026-12-01T20:43:48.400Z"
+  },
+  "clr-deepcool-ag300": {
+   "price": 1000,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag300-92mm-ret-1973495/",
+   "checkedAt": "2026-12-01T20:43:48.904Z"
+  },
+  "clr-exegate-ex293439rus": {
+   "price": 3290,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ventilyator-exegate-ex293439rus-ex293439rus-1867192/",
+   "checkedAt": "2026-12-01T20:43:48.959Z"
+  },
+  "clr-deepcool-ak620": {
+   "price": 4800,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ak620-120mm-ret-1999667/",
+   "checkedAt": "2026-12-01T20:43:49.182Z"
+  },
+  "clr-id-cooling-se-224-xts": {
+   "price": 1900,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-id-cooling-se-224-xts-soc-am5-am4-1200-1-2166665/",
+   "checkedAt": "2026-12-01T20:43:49.540Z"
+  },
+  "clr-deepcool-ak620-g2": {
+   "price": 5117,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ak620-g2-soc-am5-am4-1200-1700-2156844/",
+   "checkedAt": "2026-12-01T20:43:49.590Z"
+  },
+  "clr-deepcool-ag620-g2": {
+   "price": 3050,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag620-g2-soc-am5-am4-1200-1700-2156841/",
+   "checkedAt": "2026-12-01T20:43:49.775Z"
+  },
+  "clr-deepcool-ag400-g2": {
+   "price": 1650,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag400-g2-soc-am5-am4-1200-1700-2156839/",
+   "checkedAt": "2026-12-01T20:43:50.419Z"
+  },
+  "gpu-ninja-rtx-3070": {
+   "price": 65170,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-ninja-pci-e-4-0-geforce-rtx-3070-nv-rtx3070-8gb-256bit-gddr-2011760/",
+   "checkedAt": "2026-12-01T20:51:36.477Z"
+  },
+  "gpu-asus-rx-7600-dual": {
+   "price": 57090,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-asus-pci-e-dual-rx7600-o8g-evo-amd-rx7600-8gb-128bit-gddr6-2082684/",
+   "checkedAt": "2026-12-01T20:51:36.522Z"
+  },
+  "gpu-ninja-rtx-2060": {
+   "price": 35840,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-ninja-pci-e-geforce-rtx-2060-nv-rtx2060-6gb-192bit-gddr6-13-2011757/",
+   "checkedAt": "2026-12-01T20:51:36.725Z"
+  },
+  "gpu-gigabyte-rtx-5060-windforce": {
+   "price": 70730,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-gigabyte-pci-e-5-0-gv-n5060wf2max-ocv2-8gd-nv-rtx5060-8gb-1-2190960/",
+   "checkedAt": "2026-12-01T20:51:37.514Z"
+  },
+  "gpu-msi-rtx-5070-ventus": {
+   "price": 145600,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-msi-pci-e-rtx-5070-12g-ventus-2x-oc-nv-rtx5070-12gb-192bit-2086897/",
+   "checkedAt": "2026-12-01T20:51:37.772Z"
+  },
+  "gpu-asus-rtx-5060-prime": {
+   "price": 73670,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-asus-pci-e-4-0-prime-rtx5060-o8g-nv-rtx5060-8gb-128bit-gddr-2111264/",
+   "checkedAt": "2026-12-01T20:51:37.933Z"
+  },
+  "gpu-palit-rtx-5070ti-gamingpro": {
+   "price": 203810,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-palit-pci-e-5-0-rtx5070ti-gamingpro-s-nv-rtx5070ti-16gb-256-2103749/",
+   "checkedAt": "2026-12-01T20:51:38.264Z"
+  },
+  "gpu-palit-rtx-5080-gamingpro": {
+   "price": 262070,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-palit-pci-e-5-0-pa-rtx5080-gamingpro-oc-nv-rtx5080-16gb-256-2113895/",
+   "checkedAt": "2026-12-01T20:51:38.526Z"
+  },
+  "gpu-gigabyte-rx-9070-gaming": {
+   "price": 140610,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-gigabyte-pci-e-4-0-gv-r9070-gaming-oc-16gd-1-0-amd-rx9070xt-2078560/",
+   "checkedAt": "2026-12-01T20:51:38.829Z"
+  },
+  "gpu-sapphire-rx-9060xt-pulse": {
+   "price": 68500,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/videokarta-sapphire-pci-e-5-0-11350-04-20g-pulse-amd-radeon-rx-9060-xt-2125571/",
+   "checkedAt": "2026-12-01T20:51:39.315Z"
+  },
+  "case-zalman-t8": {
+   "price": 2900,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-zalman-zm-t8-midi-tower-bez-bp-chernyi-1640380/",
+   "checkedAt": "2026-12-01T20:51:39.845Z"
+  },
+  "case-formula-crystal-z3-plus": {
+   "price": 6300,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-formula-crystal-z3-plus-chernyi-bez-bp-atx-8x120mm-3x140mm-2xus-2192516/",
+   "checkedAt": "2026-12-01T20:51:40.037Z"
+  },
+  "case-deepcool-cg580": {
+   "price": 6400,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-deepcool-cg580-4f-v2-chernyi-bez-bp-atx-6x120mm-3x140mm-2xusb3-2126664/",
+   "checkedAt": "2026-12-01T20:51:40.386Z"
+  },
+  "case-deepcool-cc560-argb": {
+   "price": 5690,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-atx-deepcool-cc560-v2-midi-tower-bez-bp-chernyi-r-cc560-bkgaa4-1988708/",
+   "checkedAt": "2026-12-01T20:51:40.673Z"
+  },
+  "case-montech-air-1000-lite": {
+   "price": 5000,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-montech-air-1000-lite-chernyi-bez-bp-atx-1x120mm-3x140mm-2xusb3-2054450/",
+   "checkedAt": "2026-12-01T20:51:41.143Z"
+  },
+  "case-formula-crystal-z8g": {
+   "price": 6460,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/korpus-formula-crystal-z8g-floe-chernyi-bez-bp-atx-8x120mm-6x140mm-2xu-2192501/",
+   "checkedAt": "2026-12-01T20:51:41.282Z"
+  },
+  "ram-kingston-fury-16-ddr4": {
+   "price": 22990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-kingston-fury-beast-black-kf432c16bb-16-ddr4-1x-16-1790357/",
+   "checkedAt": "2026-12-01T20:51:41.506Z"
+  },
+  "ram-patriot-signature-16-ddr4": {
+   "price": 12990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-patriot-signature-psd416g32002-ddr4-1x-16gb-3200mg-1509242/",
+   "checkedAt": "2026-12-01T20:51:41.977Z"
+  },
+  "ram-adata-premier-8-ddr4": {
+   "price": 6990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-a-data-ad4u32008g22-sgn-ddr4-1x-8gb-3200mgc-dimm-r-1738816/",
+   "checkedAt": "2026-12-01T20:51:42.065Z"
+  },
+  "ram-netac-basic-16-ddr4": {
+   "price": 12990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-netac-basic-ntbsd4p32sp-16-ddr4-1x-16gb-3200mgc-di-1740121/",
+   "checkedAt": "2026-12-01T20:51:42.069Z"
+  },
+  "ram-kingston-valueram-16-ddr5": {
+   "price": 31990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/operativnaya-pamyat-kingston-valueram-kvr56s46bs8-16-ddr5-1x-16gb-5600-2001532/",
+   "checkedAt": "2026-12-01T20:51:42.478Z"
+  },
+  "ram-patriot-signature-premium-16-ddr5": {
+   "price": 26990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-16gb-5600mhz-patriot-psp516g560081h1-signature-premium-rtl-2016772/",
+   "checkedAt": "2026-12-01T20:51:42.742Z"
+  },
+  "cooler-deepcool-ag400-120": {
+   "price": 1400,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag400-soc-am5-am4-1151-1200-170-2002910/",
+   "checkedAt": "2026-12-01T20:51:43.099Z"
+  },
+  "ram-amd-r5-16-ddr5": {
+   "price": 23990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/pamyat-ddr5-16gb-5600mhz-amd-r5516g5600u1s-u-radeon-r5-rtl-pc5-44800-c-2189238/",
+   "checkedAt": "2026-12-01T20:51:43.109Z"
+  },
+  "cooler-deepcool-ag300-g2-92": {
+   "price": 1300,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag300-g2-soc-am5-am4-1200-1700-2156836/",
+   "checkedAt": "2026-12-01T20:51:43.452Z"
+  },
+  "cooler-id-se-214-xt": {
+   "price": 1450,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-id-cooling-se-214-xt-basic-120mm-ret-2006260/",
+   "checkedAt": "2026-12-01T20:51:43.745Z"
+  },
+  "cooler-id-frozn-a620-pro-se": {
+   "price": 2750,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-id-cooling-frozn-a620-pro-se-soc-am5-am4-2030091/",
+   "checkedAt": "2026-12-01T20:51:43.817Z"
+  },
+  "cooler-deepcool-le360-v2": {
+   "price": 5950,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/sistema-vodyanogo-ohlazhdeniya-deepcool-le360-v2-argb-soc-am5-am4-1200-2097025/",
+   "checkedAt": "2026-12-01T20:51:44.155Z"
+  },
+  "cooler-id-is-40-xt": {
+   "price": 1550,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-id-cooling-is-40-xt-soc-am5-am4-1151-120-2020651/",
+   "checkedAt": "2026-12-01T20:51:44.751Z"
+  },
+  "ssd-kingston-nv3-1tb": {
+   "price": 15990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-1tb-snv3s-1000g-nv3-m-2-2280-2054925/",
+   "checkedAt": "2026-12-01T20:51:44.839Z"
+  },
+  "cooler-bloody-ac-12": {
+   "price": 1890,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-bloody-ac-12-soc-am5-am4-1200-1700-1851-2110470/",
+   "checkedAt": "2026-12-01T20:51:44.873Z"
+  },
+  "ssd-kingston-a400-960gb": {
+   "price": 13990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ssd-nakopitel-kingston-a400-sa400s37-960g-960gb-2-5-sata-iii-sata-1210536/",
+   "checkedAt": "2026-12-01T20:51:45.425Z"
+  },
+  "ssd-samsung-990-pro-1tb": {
+   "price": 26990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ssd-nakopitel-samsung-990-pro-mz-v9p1t0bw-1tb-m-2-2280-pcie-4-0-x4-nvm-1896626/",
+   "checkedAt": "2026-12-01T20:51:45.640Z"
+  },
+  "ssd-kingston-nv3-500gb": {
+   "price": 10990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-500gb-snv3s-500g-nv3-m-2-2280-2054923/",
+   "checkedAt": "2026-12-01T20:51:45.754Z"
+  },
+  "ssd-adata-legend-710-512gb": {
+   "price": 9990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/ssd-nakopitel-a-data-legend-710-aleg-710-512gcs-512gb-m-2-2280-pcie-3-1906372/",
+   "checkedAt": "2026-12-01T20:51:46.340Z"
+  },
+  "psu-deepcool-pf750": {
+   "price": 4550,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-750w-pf750-80-white-20-4pin-apfc-120mm-fan-2092458/",
+   "checkedAt": "2026-12-01T20:51:46.381Z"
+  },
+  "ssd-wd-green-sn3000-1tb": {
+   "price": 16990,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/nakopitel-ssd-wd-pcie-3-0-x4-1tb-wds100t4g0e-sn3000-green-m-2-2280-2101469/",
+   "checkedAt": "2026-12-01T20:51:46.560Z"
+  },
+  "psu-deepcool-pk650d-v2": {
+   "price": 5950,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-gamerstorm-pk650d-v2-80-gold-20-4pin-a-2211452/",
+   "checkedAt": "2026-12-01T20:51:46.891Z"
+  },
+  "psu-deepcool-pf500": {
+   "price": 3300,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-500w-pf500-v2-80-plus-white-20-4pin-apfc-12-2053094/",
+   "checkedAt": "2026-12-01T20:51:46.915Z"
+  },
+  "psu-msi-a850gl": {
+   "price": 9850,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-msi-atx-850w-mag-a850gl-pcie5-80-gold-20-4pin-apfc-120mm-2019370/",
+   "checkedAt": "2026-12-01T20:51:47.117Z"
+  },
+  "psu-bloody-750b": {
+   "price": 4490,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-bloody-atx-750w-bd-ps750b-80-bronze-20-4pin-apfc-120mm-f-2043710/",
+   "checkedAt": "2026-12-01T20:51:47.399Z"
+  },
+  "mb-asus-prime-b760m-k-d4": {
+   "price": 9320,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-asus-prime-b760m-k-d4-lga-1700-intel-b760-matx-ret-1897344/",
+   "checkedAt": "2026-12-01T20:51:47.696Z"
+  },
+  "psu-deepcool-pq650g": {
+   "price": 6900,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-gamerstorm-pq650g-gen-5-80-gold-20-4pi-2126687/",
+   "checkedAt": "2026-12-01T20:51:47.938Z"
+  },
+  "mb-gigabyte-b760-gaming-x-ddr4": {
+   "price": 12220,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b760-gaming-x-d4-gen5-soc-1700-intel-b760-2121241/",
+   "checkedAt": "2026-12-01T20:51:48.185Z"
+  },
+  "mb-msi-mag-b550-tomahawk": {
+   "price": 17200,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-msi-mag-b550-tomahawk-wifi-soc-am4-amd-b550-4xddr4-2203808/",
+   "checkedAt": "2026-12-01T20:51:48.246Z"
+  },
+  "mb-gigabyte-b850-gaming-x": {
+   "price": 18280,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b850-gaming-x-wifi6e-socketam5-amd-b850-4x-2066408/",
+   "checkedAt": "2026-12-01T20:51:48.473Z"
+  },
+  "mb-asus-prime-b550m-k-wifi": {
+   "price": 14000,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-asus-prime-b550m-k-wifi-soc-am4-amd-b550-2xddr4-mat-2221704/",
+   "checkedAt": "2026-12-01T20:51:48.682Z"
+  },
+  "mb-msi-pro-b760m-a-wifi-ddr4": {
+   "price": 12610,
+   "source": "Citilink",
+   "url": "https://www.citilink.ru/product/materinskaya-plata-msi-pro-b760m-a-wifi-ddr4-lga-1700-intel-b760-matx-1907537/",
+   "checkedAt": "2026-12-01T20:51:48.957Z"
+  }
+ }
+}
