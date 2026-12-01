@@ -1,6 +1,6 @@
 import './style.css';
 import { categories, initialProducts, defaultBuild, specLabels } from './catalog.js';
-import { selectedProducts, totalPrice, estimatedPower, checkCompatibility } from './build.js';
+import { selectedProducts, totalPrice, estimatedPower, checkCompatibility, pickByBudget } from './build.js';
 import { database, loadCatalog, getProfile, explainError } from './api.js';
 import { PCScene } from './scene.js';
 import { productImages } from './product-images.js';
@@ -93,6 +93,7 @@ app.innerHTML = `
       </section>
       <section class="build-card" aria-label="Комплектующие сборки">
         <div class="build-heading"><div><span class="eyebrow">КОНФИГУРАЦИЯ</span><h2 id="build-title"></h2></div><span id="parts-count"></span></div>
+        <div class="budget-row"><label class="budget-label" for="budget-range">Бюджет</label><input id="budget-range" type="range" min="40000" max="400000" step="5000" value="120000" aria-label="Бюджет сборки"/><output id="budget-value" for="budget-range"></output><button class="secondary-button compact" id="budget-apply">Подобрать</button></div>
         <div id="parts-list"></div>
         <div id="compatibility"></div>
         <div class="build-total"><div><span>Стоимость сборки</span><strong id="total"></strong><small id="price-note"></small></div><button class="save-button" id="save-build">${icon('save')} Сохранить сборку</button></div>
@@ -376,7 +377,11 @@ async function showAdmin() {
   const { data, error } = await database.from('products').select('*').order('category').order('name');
   if (revision !== dialogRevision) return;
   if (error) { body.textContent = explainError(error); return; }
-  body.innerHTML = `<button class="primary-button compact" id="add-product">${icon('plus')} Добавить комплектующее</button><div class="admin-list">${data.map(item => `<div class="admin-row"><span class="category-icon">${icon(categoryById(item.category)?.icon)}</span><div><strong>${escape(item.name)}</strong><small>${categoryById(item.category)?.name} · ${money(item.price)} ₽ · ${item.active ? 'В каталоге' : 'Скрыто'}</small></div><button class="tool-button" data-edit="${escape(item.id)}" aria-label="Редактировать ${escape(item.name)}">${icon('edit')}</button><button class="tool-button" data-archive="${escape(item.id)}" aria-label="${item.active ? 'Скрыть' : 'Вернуть'} товар">${icon(item.active ? 'trash' : 'plus')}</button></div>`).join('')}</div>`;
+  const missing = Math.max(0, catalog.length - data.length);
+  const notice = missing
+    ? `<p class="muted admin-notice">В базе ${data.length} товаров, в каталоге сайта ${catalog.length}. Новые позиции появятся здесь после миграции <code>database/migrations/006-import-citilink.sql</code> в Supabase.</p>`
+    : '';
+  body.innerHTML = `${notice}<button class="primary-button compact" id="add-product">${icon('plus')} Добавить комплектующее</button><div class="admin-list">${data.map(item => `<div class="admin-row"><span class="category-icon">${icon(categoryById(item.category)?.icon)}</span><div><strong>${escape(item.name)}</strong><small>${categoryById(item.category)?.name} · ${money(item.price)} ₽ · ${item.active ? 'В каталоге' : 'Скрыто'}</small></div><button class="tool-button" data-edit="${escape(item.id)}" aria-label="Редактировать ${escape(item.name)}">${icon('edit')}</button><button class="tool-button" data-archive="${escape(item.id)}" aria-label="${item.active ? 'Скрыть' : 'Вернуть'} товар">${icon(item.active ? 'trash' : 'plus')}</button></div>`).join('')}</div>`;
   body.querySelector('#add-product').onclick = () => showProductEditor();
   body.onclick = async event => {
     const edit = event.target.closest('[data-edit]');
@@ -465,6 +470,21 @@ document.querySelector('#saved-open').onclick = showSaved;
 document.querySelector('#save-build').onclick = showSave;
 document.querySelector('#power-toggle').onclick = () => togglePower();
 document.querySelector('#camera-reset').onclick = () => scene?.resetCamera();
+const budgetRange = document.querySelector('#budget-range');
+const budgetValue = document.querySelector('#budget-value');
+const syncBudgetLabel = () => { budgetValue.textContent = `${money(Number(budgetRange.value))} ₽`; };
+budgetRange.oninput = syncBudgetLabel;
+syncBudgetLabel();
+document.querySelector('#budget-apply').onclick = () => {
+  const picked = pickByBudget(catalog, Number(budgetRange.value));
+  if (!picked) return toast('В этот бюджет не помещается совместимая сборка — поднимите планку');
+  build = picked;
+  buildName = buildName || 'Моя сборка';
+  togglePower(false);
+  renderBuild();
+  const parts = selectedProducts(build, catalog);
+  toast(`Подобрано за ${money(totalPrice(parts))} ₽ · проверьте список`);
+};
 document.querySelector('#cables-toggle').onclick = event => {
   const on = scene?.toggleCables();
   event.currentTarget.setAttribute('aria-pressed', String(!!on));
