@@ -4,7 +4,8 @@ import * as THREE from 'three';
 export function buildCables(ctx) {
   const root = ctx.view.model.children.find(g => g.userData.category === 'case') || ctx.view.model.children.find(g => g.userData.category === 'psu');
   if (!root) return;
-  const group = new THREE.Group(); group.userData.keep = true; root.add(group);
+  const group = new THREE.Group(); group.userData.keep = true; group.userData.role = 'cables'; root.add(group);
+  ctx.view.cableGroup = group;
   ctx.view.inspectionPanels.push(group);
   const p = ctx.ports, c = ctx.layout.case, b = ctx.layout.board;
   const insulation = ctx.mat(/white/.test(ctx.parts.case?.id || '') ? '#c3c7c8' : '#242a30', .02, .82);

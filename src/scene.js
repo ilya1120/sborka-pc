@@ -2,8 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildDetailedPC } from './scene-model.js';
+import { categories } from './catalog.js';
 
 const material = (color, metalness = 0.35, roughness = 0.45) => new THREE.MeshStandardMaterial({ color, metalness, roughness });
+const escapeText = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+const categoryName = id => categories.find(category => category.id === id)?.name || id;
+const money = value => new Intl.NumberFormat('ru-RU').format(Number(value) || 0);
+const ASSEMBLY_ORDER = ['case', 'motherboard', 'cpu', 'ram', 'cooler', 'gpu', 'psu', 'storage'];
 
 export class PCScene {
   constructor(container, onSelect) {
@@ -22,7 +27,10 @@ export class PCScene {
     this.camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
     this.camera.position.set(6.1, 3.15, 8.6);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    this.renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.5));
+    // Weak laptops stutter at 2.5× density; the cap keeps the frame budget realistic.
+    const maxRatio = (navigator.hardwareConcurrency || 4) <= 4 ? 1.5 : 2;
+    this.maxPixelRatio = maxRatio;
+    this.renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1), maxRatio));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -35,6 +43,27 @@ export class PCScene {
     this.scene.environmentIntensity = 0.4;
     studio.dispose(); pmrem.dispose();
     container.appendChild(this.renderer.domElement);
+    // Screen-space overlays: part captions for the exploded view, the assembly step chip and compatibility warning.
+    this.labelsLayer = document.createElement('div');
+    this.labelsLayer.className = 'scene-labels';
+    this.labelsLayer.setAttribute('aria-hidden', 'true');
+    container.appendChild(this.labelsLayer);
+    this.stepChip = document.createElement('div');
+    this.stepChip.className = 'scene-step';
+    this.stepChip.setAttribute('role', 'status');
+    container.appendChild(this.stepChip);
+    this.warningChip = document.createElement('div');
+    this.warningChip.className = 'scene-warning';
+    container.appendChild(this.warningChip);
+    this.partsRef = null;
+    this.labelNodes = [];
+    this.assembly = null;
+    this.cableMode = false;
+    this.cableRestore = null;
+    this.onScreen = true;
+    this.tabVisible = !document.hidden;
+    this.lowQuality = false;
+    this.frameTimes = [];
     this.renderer.domElement.setAttribute('aria-label', 'Трёхмерная модель сборки ПК. Перетаскивайте для вращения, прокручивайте для приближения.');
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.target.set(0, -0.15, 0);
@@ -43,6 +72,10 @@ export class PCScene {
     this.controls.maxPolarAngle = Math.PI * 0.94;
     this.controls.maxDistance = 16;
     this.controls.enablePan = true;
+    // Exploded view needs more room: the camera dollies out smoothly instead of clipping parts.
+    this.distanceFactor = 1;
+    this.distanceTarget = 1;
+    this.controls.addEventListener('start', () => { this.distanceFactor = 1; this.distanceTarget = 1; });
     this.exploded = false;
     this.inspectionPanels = [];
     this.scene.add(new THREE.HemisphereLight(0xe4edf3, 0x27383b, 0.9));
@@ -94,6 +127,12 @@ export class PCScene {
     this.renderer.domElement.addEventListener('pointerup', this.onPointerUp);
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(container);
+    // Pause rendering while the scene is scrolled away or the tab is hidden.
+    this.screenObserver = typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver(entries => { this.onScreen = entries.some(entry => entry.isIntersecting); }, { threshold: 0.02 })
+      : null;
+    this.screenObserver?.observe(container);
+    document.addEventListener('visibilitychange', () => { this.tabVisible = !document.hidden; });
     this.clock = new THREE.Clock();
     this.time = 0;
     this.renderer.setAnimationLoop(() => this.animate());
@@ -198,6 +237,7 @@ export class PCScene {
   update(parts) {
     const changed = new Set(Object.keys(parts).filter(category => this.previousParts?.[category] !== parts[category]?.id));
     this.previousParts = Object.fromEntries(Object.entries(parts).map(([category, item]) => [category, item?.id]));
+    this.partsRef = parts;
     this.model.traverse(object => {
       object.geometry?.dispose();
       if (object.material) {
@@ -206,10 +246,13 @@ export class PCScene {
       }
     });
     this.model.clear();
-    this.fans = []; this.leds = []; this.glass = null;
+    this.fans = []; this.leds = []; this.glass = null; this.glassMaterial = null; this.cableGroup = null;
     this.inspectionPanels = [];
+    if (this.assembly) this.finishAssembly(false);
     buildDetailedPC(this, parts);
     this.applyInspection();
+    this.prepareLabels();
+    this.markCompatibility(parts);
     this.installations = [];
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.model.children.forEach(group => {
@@ -223,11 +266,172 @@ export class PCScene {
     this.setPower(this.powered);
   }
 
+  // Captions live in the DOM, so they stay crisp and never collide with the 3D geometry.
+  prepareLabels() {
+    if (!this.labelsLayer) return;
+    const parts = this.partsRef || {};
+    const order = id => { const index = ASSEMBLY_ORDER.indexOf(id); return index < 0 ? 99 : index; };
+    const present = this.model.children.map(group => group.userData.category).filter(Boolean).sort((a, b) => order(a) - order(b));
+    this.labelsLayer.innerHTML = `<svg class="scene-leaders" aria-hidden="true"></svg>${present.map(category => {
+      const item = parts[category];
+      if (!item) return '';
+      return `<div class="scene-label" data-category="${category}"><span class="scene-label-cat">${escapeText(categoryName(category))}</span><span class="scene-label-name">${escapeText(item.name)}</span><span class="scene-label-price">${money(item.price)} ₽</span></div>`;
+    }).join('')}`;
+    this.leaderSvg = this.labelsLayer.querySelector('.scene-leaders');
+    this.labelNodes = [...this.labelsLayer.querySelectorAll('.scene-label')];
+    this.labelNodes.forEach(node => {
+      node.leader = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      node.leader.setAttribute('class', 'scene-leader');
+      this.leaderSvg.appendChild(node.leader);
+    });
+    // Anchor points are computed once: groups only translate, so the offset is enough.
+    this.model.children.forEach(group => {
+      const category = group.userData.category;
+      if (!category || !group.children.length) return;
+      const box = new THREE.Box3().setFromObject(group);
+      if (box.isEmpty()) return;
+      group.userData.anchor = box.getCenter(new THREE.Vector3());
+    });
+  }
+
+  updateLabels() {
+    if (!this.labelNodes?.length || !this.labelsLayer) return;
+    const visible = this.exploded && !this.cableMode;
+    const width = this.container.clientWidth, height = this.container.clientHeight;
+    if (width < 560) { this.labelNodes.forEach(node => this.hideLabel(node)); return; }
+    const centerX = width / 2, centerY = height / 2;
+    const point = new THREE.Vector3();
+    const entries = [];
+    this.labelNodes.forEach(node => {
+      const group = this.model.children.find(item => item.userData.category === node.dataset.category);
+      const anchor = group?.userData.anchor;
+      if (!visible || !group || !anchor || !group.visible) { this.hideLabel(node); return; }
+      point.copy(anchor).add(group.position).project(this.camera);
+      if (point.z > 1) { this.hideLabel(node); return; }
+      entries.push({ node, x: (point.x * 0.5 + 0.5) * width, y: (-point.y * 0.5 + 0.5) * height });
+    });
+    if (!entries.length) return;
+    // Two annotation columns keep the model itself unobstructed; leaders connect each caption to its part.
+    const columns = { left: [], right: [] };
+    entries.forEach(entry => { (entry.x < centerX ? columns.left : columns.right).push(entry); });
+    const top = 58, bottom = Math.max(height - 84, 140);
+    const layout = (list, x) => {
+      list.sort((a, b) => a.y - b.y);
+      const step = Math.min(84, (bottom - top) / Math.max(list.length, 1));
+      const start = top + (bottom - top - step * list.length) / 2 + step / 2;
+      list.forEach((entry, index) => { entry.lx = x; entry.ly = start + step * index; });
+    };
+    layout(columns.left, Math.min(118, width * 0.24));
+    layout(columns.right, Math.max(width - Math.min(252, width * 0.38), width * 0.62));
+    entries.forEach(({ node, x, y, lx, ly }) => {
+      node.style.transform = `translate(-50%, -50%) translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
+      node.classList.remove('is-hidden');
+      node.leader.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)} L${lx.toFixed(1)} ${ly.toFixed(1)}`);
+      node.leader.classList.remove('is-hidden');
+    });
+  }
+
+  hideLabel(node) {
+    node.classList.add('is-hidden');
+    node.leader?.classList.add('is-hidden');
+  }
+
+  // Board that does not fit the chassis form factor is outlined in red, not just reported in the list.
+  markCompatibility(parts) {
+    if (!this.warningChip) return;
+    const warnings = [];
+    const forms = parts.case?.specs?.forms;
+    const form = parts.motherboard?.specs?.form;
+    if (Array.isArray(forms) && form && !forms.includes(form)) warnings.push(`Плата ${form} не встанет в корпус (${forms.join(' / ')})`);
+    const board = this.model.children.find(group => group.userData.category === 'motherboard');
+    if (warnings.length && board) {
+      const outline = new THREE.Box3Helper(new THREE.Box3().setFromObject(board), new THREE.Color('#ff5b52'));
+      outline.userData.keep = true;
+      outline.material.depthTest = false; outline.material.transparent = true; outline.material.opacity = 0.95;
+      board.add(outline);
+      this.warningChip.textContent = warnings[0];
+      this.warningChip.classList.add('visible');
+    } else {
+      this.warningChip.textContent = '';
+      this.warningChip.classList.remove('visible');
+    }
+  }
+
+  startAssembly() {
+    const list = ASSEMBLY_ORDER.filter(category => this.model.children.some(group => group.userData.category === category));
+    if (this.assembly || !list.length) return false;
+    this.exploded = false; this.applyInspection();
+    this.installations = [];
+    this.model.children.forEach(group => {
+      const ready = group.userData.category === list[0];
+      group.userData.assembly = ready ? { z: 0, scale: 1 } : { z: 0.9, scale: 0.82 };
+    });
+    this.assembly = { list, index: 0, phase: 'move', progress: 0, timer: 0 };
+    this.stepChip.classList.add('visible');
+    this.announceStep();
+    return true;
+  }
+
+  announceStep() {
+    if (!this.assembly || !this.stepChip) return;
+    const { list, index } = this.assembly;
+    this.stepChip.innerHTML = `<span class="scene-step-count">Шаг ${index + 1} / ${list.length}</span><span class="scene-step-name">${escapeText(categoryName(list[index]))}</span>`;
+  }
+
+  tickAssembly(delta) {
+    const state = this.assembly;
+    if (!state) return;
+    if (state.phase === 'pause') {
+      state.timer += delta;
+      if (state.timer > 0.22) { state.phase = 'move'; state.progress = 0; state.index += 1; state.timer = 0; this.announceStep(); }
+      return;
+    }
+    state.progress = Math.min(1, state.progress + delta / 0.62);
+    const remaining = Math.pow(1 - state.progress, 3);
+    const group = this.model.children.find(item => item.userData.category === state.list[state.index]);
+    if (group) group.userData.assembly = { z: remaining * 0.95, scale: 1 - remaining * 0.18 };
+    if (state.progress < 1) return;
+    if (group) group.userData.assembly = { z: 0, scale: 1 };
+    if (state.index >= state.list.length - 1) { this.finishAssembly(true); return; }
+    state.phase = 'pause'; state.timer = 0;
+  }
+
+  finishAssembly(complete) {
+    this.model.children.forEach(group => { delete group.userData.assembly; group.scale.setScalar(1); });
+    this.assembly = null;
+    this.stepChip?.classList.remove('visible');
+    if (complete) this.stepChip && (this.stepChip.textContent = '');
+  }
+
+  // Cable-only view: everything else is hidden so the routing is readable.
+  toggleCables() {
+    if (!this.cableGroup) return this.cableMode;
+    this.cableMode = !this.cableMode;
+    if (this.cableMode) {
+      this.cableRestore = new Map();
+      this.model.children.forEach(group => {
+        this.cableRestore.set(group, group.visible);
+        group.visible = group.userData.category === 'case';
+      });
+      const parent = this.cableGroup.parent;
+      parent.children.forEach(child => {
+        if (child === this.cableGroup) return;
+        this.cableRestore.set(child, child.visible);
+        child.visible = false;
+      });
+      this.cableGroup.visible = true;
+    } else if (this.cableRestore) {
+      this.cableRestore.forEach((visible, object) => { object.visible = visible; });
+      this.cableRestore = null;
+    }
+    return this.cableMode;
+  }
+
   applyInspection() {
     this.inspectionPanels.forEach(panel => { panel.visible = !this.exploded; });
     if (this.glass) this.glass.visible = !this.openSide && !this.exploded;
   }
-  setInspection(enabled) { this.exploded = enabled; this.applyInspection(); }
+  setInspection(enabled) { this.exploded = enabled; this.applyInspection(); this.distanceTarget = enabled ? 1.34 : 1; }
   setPower(powered) { this.powered = powered; }
   setRGB(color, mode) { this.rgbColor = color; this.rgbMode = mode; }
   setSide(open) { this.openSide = open; this.applyInspection(); }
@@ -241,8 +445,10 @@ export class PCScene {
   }
   animate() {
     const delta = Math.min(this.clock.getDelta(), 0.05);
+    if (!this.onScreen || !this.tabVisible) return;
     this.time += delta;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.assembly) this.tickAssembly(delta);
     this.installations?.forEach(installation => {
       installation.progress = Math.min(1, installation.progress + delta * 2.5);
       const remaining = Math.pow(1 - installation.progress, 3);
@@ -257,7 +463,18 @@ export class PCScene {
       offset.lerp(new THREE.Vector3(...target), amount);
       group.position.copy(offset);
       group.position.z += group.userData.installOffset || 0;
+      const assembly = group.userData.assembly;
+      if (assembly) { group.position.z += assembly.z; group.scale.setScalar(assembly.scale); }
     });
+    this.updateLabels();
+    if (Math.abs(this.distanceTarget - this.distanceFactor) > 0.002) {
+      const ratio = this.distanceTarget / this.distanceFactor;
+      const applied = Math.pow(ratio, 1 - Math.exp(-delta * 7));
+      const offset = this.camera.position.clone().sub(this.controls.target);
+      this.camera.position.copy(this.controls.target).add(offset.multiplyScalar(applied));
+      this.distanceFactor *= applied;
+      if (Math.abs(this.distanceTarget - this.distanceFactor) <= 0.002) this.distanceFactor = this.distanceTarget;
+    }
     if (this.powered && !reduced) this.fans.forEach(fan => { fan.rotation.z += delta * 13 * (fan.userData.rotationDirection || -1); });
     const color = new THREE.Color(this.rgbColor);
     if (this.rgbMode === 'rgb' || this.rgbMode === 'rainbow') color.setHSL(reduced ? 0.35 : (this.time * 0.08) % 1, 0.95, 0.5);
@@ -273,7 +490,24 @@ export class PCScene {
     });
     this.rgbLight.color.copy(color);
     this.rgbLight.intensity = this.leds.length ? intensity * 1.6 : 0;
+    // The side glass picks up the lighting colour instead of staying inert.
+    if (this.glassMaterial) {
+      this.glassMaterial.emissive.copy(color);
+      this.glassMaterial.emissiveIntensity = this.powered ? intensity * 0.05 : 0;
+      this.glassMaterial.envMapIntensity = this.powered ? 1.15 : 0.7;
+    }
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
+    this.trackFrameRate(delta);
+  }
+
+  // One-way quality guard: at ~30 fps or below the renderer drops to 1× density.
+  trackFrameRate(delta) {
+    if (this.lowQuality) return;
+    this.frameTimes.push(delta);
+    if (this.frameTimes.length < 120) return;
+    const average = this.frameTimes.reduce((sum, value) => sum + value, 0) / this.frameTimes.length;
+    this.frameTimes.length = 0;
+    if (average > 0.032) { this.lowQuality = true; this.renderer.setPixelRatio(1); }
   }
 }

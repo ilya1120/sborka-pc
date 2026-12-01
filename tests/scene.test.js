@@ -91,3 +91,35 @@ test('Пустая сборка остаётся корректной сцено
   buildDetailedPC(view, {});
   assert.equal(view.model.children.length, 0);
 }));
+
+test('Режим «только кабели» скрывает детали и возвращает их обратно', () => withCanvas(() => {
+  const view = createView();
+  const caseGroup = new THREE.Group(); caseGroup.userData.category = 'case'; view.model.add(caseGroup);
+  const gpu = new THREE.Group(); gpu.userData.category = 'gpu'; view.model.add(gpu);
+  const shell = new THREE.Group(); caseGroup.add(shell);
+  const cables = new THREE.Group(); caseGroup.add(cables);
+  view.cableGroup = cables; view.cableMode = false;
+  assert.equal(view.toggleCables(), true);
+  assert.equal(gpu.visible, false);
+  assert.equal(shell.visible, false);
+  assert.equal(cables.visible, true);
+  assert.equal(view.toggleCables(), false);
+  assert.equal(gpu.visible, true);
+  assert.equal(shell.visible, true);
+}));
+
+test('Пошаговая сборка идёт от корпуса к накопителю и не запускается дважды', () => withCanvas(() => {
+  const view = createView();
+  for (const category of ['case', 'motherboard', 'cpu', 'ram', 'cooler', 'gpu', 'psu', 'storage']) {
+    const group = new THREE.Group(); group.userData.category = category; view.model.add(group);
+  }
+  view.stepChip = { classList: { add() {}, remove() {} }, innerHTML: '', textContent: '' };
+  assert.equal(view.startAssembly(), true);
+  assert.deepEqual(view.assembly.list, ['case', 'motherboard', 'cpu', 'ram', 'cooler', 'gpu', 'psu', 'storage']);
+  assert.equal(view.model.children[0].userData.assembly.z, 0, 'корпус стоит на месте');
+  assert.ok(view.model.children[1].userData.assembly.z > 0, 'плата подлетает');
+  assert.equal(view.startAssembly(), false, 'второй запуск игнорируется');
+  for (let frame = 0; frame < 600 && view.assembly; frame++) view.tickAssembly(0.016);
+  assert.equal(view.assembly, null);
+  assert.ok(view.model.children.every(group => group.scale.x === 1));
+}));

@@ -163,7 +163,8 @@ export function buildChassis(ctx, part) {
   const sideD = D - 30, sideH = top - shellBase - 14, sideY = (shellBase + top) / 2;
   if (p.side === 'mesh') ctx.holePanel(side, [sideD, sideH], [-8, sideY, W / 2 - 0.8], shell, 'z', 3, 1.65);
   else {
-    const glass = new THREE.MeshPhysicalMaterial({ color: white ? '#c9d7da' : '#a5bdc3', transparent: true, opacity: 0.16, roughness: 0.08, metalness: 0, depthWrite: false, side: THREE.DoubleSide, clearcoat: 1 });
+    const glass = new THREE.MeshPhysicalMaterial({ color: white ? '#c9d7da' : '#a5bdc3', transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0, depthWrite: false, side: THREE.DoubleSide, clearcoat: 1, clearcoatRoughness: 0.04 });
+    ctx.view.glassMaterial = glass;
     ctx.box(side, [sideD, sideH, 3], [-8, sideY, W / 2 - 1], glass, 1.2).castShadow = false;
     for (const x of [rear + 14, front - 31]) for (const y of [shellBase + 12, top - 12]) { ctx.cylinder(side, 4, 1.2, [x, y, W / 2 + 1], rubber); ctx.screw(side, [x, y, W / 2 + 2], 'z', 2.8); }
   }

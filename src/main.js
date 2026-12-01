@@ -27,6 +27,8 @@ const paths = {
   search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
   edit: '<path d="m15 4 5 5M4 20l5-1L21 7l-5-5L4 14v6Z"/>',
   external: '<path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/>',
+  steps: '<path d="M4 19h4v-4H4v4Zm6-6h4V9h-4v4Zm6-6h4V3h-4v4ZM6 15V9m6 0V4"/>',
+  cable: '<path d="M6 3v4a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v6"/><path d="M3 3h6v3H3zM15 17h6v4h-6z"/>',
 };
 const icon = (name, className = '') => `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.cpu}</svg>`;
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -73,7 +75,7 @@ app.innerHTML = `
         <div class="stage-top"><span class="stage-label"><span class="live-dot"></span>3D-просмотр</span><span class="power-label" id="power-label">Питание выключено</span></div>
         <div id="scene"></div>
         <div class="scene-fallback" id="scene-fallback" hidden>Браузер не смог запустить 3D. Каталог и сборка доступны в списке справа.</div>
-        <div class="scene-tools"><button class="tool-button" id="camera-reset" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс">${icon('reset')}</button><button class="tool-button" id="side-toggle" title="Закрыть боковую стенку" aria-label="Закрыть боковую стенку" aria-pressed="false">${icon('layers')}</button><button class="inspection-button" id="inspection-toggle" title="Разнести детали для осмотра" aria-pressed="false">${icon('layers')}<span>Разнести детали</span></button></div>
+        <div class="scene-tools"><button class="tool-button" id="camera-reset" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс">${icon('reset')}</button><button class="tool-button" id="side-toggle" title="Закрыть боковую стенку" aria-label="Закрыть боковую стенку" aria-pressed="false">${icon('layers')}</button><button class="tool-button" id="cables-toggle" title="Показать только кабели" aria-label="Показать только кабели" aria-pressed="false">${icon('cable')}</button><button class="inspection-button" id="assembly-toggle" title="Собрать по шагам" aria-pressed="false">${icon('steps')}<span>Собрать по шагам</span></button><button class="inspection-button" id="inspection-toggle" title="Разнести детали для осмотра" aria-pressed="false">${icon('layers')}<span>Разнести детали</span></button></div>
         <div class="stage-bottom"><span class="gesture-hint">Перетаскивай, чтобы вращать <span>·</span> Прокручивай, чтобы приблизить</span><button class="power-button" id="power-toggle" aria-pressed="false">${icon('power')}<span>Включить ПК</span></button></div>
         <div class="lighting-bar">
           <div class="lighting-title">${icon('fan')} Подсветка</div>
@@ -462,6 +464,21 @@ document.querySelector('#saved-open').onclick = showSaved;
 document.querySelector('#save-build').onclick = showSave;
 document.querySelector('#power-toggle').onclick = () => togglePower();
 document.querySelector('#camera-reset').onclick = () => scene?.resetCamera();
+document.querySelector('#cables-toggle').onclick = event => {
+  const on = scene?.toggleCables();
+  event.currentTarget.setAttribute('aria-pressed', String(!!on));
+  toast(on ? 'Показаны только кабели' : 'Вернулись к общему виду');
+};
+document.querySelector('#assembly-toggle').onclick = () => {
+  if (!scene?.startAssembly()) return;
+  inspectionOpen = false;
+  const inspection = document.querySelector('#inspection-toggle');
+  inspection.setAttribute('aria-pressed', 'false');
+  inspection.querySelector('span').textContent = 'Разнести детали';
+  const cables = document.querySelector('#cables-toggle');
+  if (cables.getAttribute('aria-pressed') === 'true') cables.click();
+  toast('Пошаговая сборка: корпус → плата → процессор → память → кулер → видеокарта → БП → накопитель');
+};
 document.querySelector('#inspection-toggle').onclick = event => {
   inspectionOpen = !inspectionOpen;
   scene?.setInspection(inspectionOpen);
