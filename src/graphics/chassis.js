@@ -1,3 +1,4 @@
+import { expansionProfiles } from './expansion-profiles.js';
 import * as THREE from 'three';
 
 // Outer dimensions, supplied fans and panel families follow the makers' pages.
@@ -9,6 +10,7 @@ export const chassisProfiles = {
   'case-deepcool-ch370': { D: 413, W: 215, H: 431, front: 'squares', fans: 0, rearFans: 1, slots: 4, io: 'deepcool', side: 'glass', source: 'https://global.deepcool.com/products/Cases/CH370-Micro-ATX-Case/2022/15949.shtml' },
   'case-deepcool-cc360': { D: 418, W: 215, H: 431, front: 'mesh', fans: 2, rearFans: 1, slots: 4, io: 'deepcool', side: 'glass', source: 'https://global.deepcool.com/products/Cases/CC360-ARGB-Micro-ATX-Case/2023/17131.shtml' },
   'case-zalman-s2tg': { D: 424, W: 196, H: 462, front: 'ribs', fans: 2, rearFans: 1, slots: 7, io: 'zalman', side: 'glass', source: 'https://www.zalman.com/EN/Product/CompProduct.do?compProductSeqArr=1051&compProductSeqArr=937' },
+  ...expansionProfiles.case,
 };
 
 function roundedRect(shape, x, y, w, h, radius = 0) {
@@ -34,7 +36,7 @@ export function buildChassis(ctx, part) {
   const group = ctx.component('case');
   const c = ctx.layout.case, b = ctx.layout.board, p = c.profile;
   const { D, W, base, shellBase, top, rear, front } = c;
-  const white = /white/i.test(part.id);
+  const white = /white|wh\b|бел/i.test(part.id+' '+part.name);
   const shell = ctx.mat(white ? '#dfe3e4' : '#24292d', 0.12, 0.57), steel = ctx.mat(white ? '#d9dfe0' : '#30363a', 0.35, 0.5);
   const dark = ctx.mat('#14191d', 0.02, 0.8), rubber = ctx.mat('#0c1013', 0.02, 0.91);
   group.userData.nominalDimensions = { depth: D, width: W, height: c.H };
@@ -92,8 +94,9 @@ export function buildChassis(ctx, part) {
 
   // Fan centre locations and full 25mm frames match the supplied arrangement.
   for (let i = 0; i < p.fans; i++) {
-    const fy = p.fans === 3 ? top - 75 - i * 121 : top - 103 - i * 121;
-    ctx.fan(group, [front - 37, fy, 0], 120, { rgb: !!part.appearance.rgb, color: white ? '#e5e7e7' : '#242a30', axis: 'x', label: part.brand === 'Montech' ? 'M' : '' });
+    const diameter=p.fanDiameter||120;
+    const fy = p.fans >= 3 ? top - diameter/2 - 15 - i*(diameter+1) : top - 103 - i*(diameter+1);
+    ctx.fan(group, [front - 37, fy, 0], diameter, { rgb: !!part.appearance.rgb, color: white ? '#e5e7e7' : '#242a30', axis: 'x', label: part.brand === 'Montech' ? 'M' : '' });
     ctx.ports[`caseFan${i}`] = [front - 49, fy - 52, -46];
     if (part.appearance.rgb) ctx.ports[`caseARGB${i}`] = [front - 49, fy - 49, -43];
   }

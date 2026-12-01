@@ -1,3 +1,4 @@
+import { expansionProfiles } from './expansion-profiles.js';
 export const storageProfiles = {
   'ssd-samsung-980': { type:'nvme', length:80, width:22, height:2.38, pcb:'#222b26', label:'#202124', text:'SAMSUNG  980', brand:'Samsung', ink:'#e3e4e5' },
   'ssd-kingston-nv2': { type:'nvme', length:80, width:22, height:2.2, pcb:'#294f76', label:'#d7dadc', text:'Kingston  NV2', brand:'Kingston', ink:'#22292f' },
@@ -6,6 +7,7 @@ export const storageProfiles = {
   'ssd-kingston-nv3': { type:'nvme', length:80, width:22, height:2.3, pcb:'#254e78', label:'#dfe2e3', text:'Kingston  NV3', brand:'Kingston', ink:'#245c8e' },
   'ssd-crucial-p3-plus': { type:'nvme', length:80, width:22, height:2.4, pcb:'#222c26', label:'#24272a', text:'crucial P3 Plus', brand:'Crucial', ink:'#e1e5e8' },
   'hdd-seagate-barracuda-2tb': { type:'hdd', length:146.99, width:101.85, height:20.2, brand:'Seagate', text:'BarraCuda  2 TB', accent:'#68a949' },
+  ...expansionProfiles.storage,
 };
 
 export function buildStorage(ctx, part) {
@@ -37,7 +39,14 @@ export function buildStorage(ctx, part) {
     const c=ctx.layout.case, mount=ctx.layout.storage;
     const x=mount?.x ?? c.front-87, y=mount?.y ?? c.base+34, z=mount?.z ?? 0;
     ctx.box(group,[p.length,p.height,p.width],[x,y,z],black,2);
-    ctx.box(group,[p.length-2,1.4,p.width-2],[x,y+p.height/2,z],steel,2);
+    ctx.box(group,[p.length-2,p.type==='sata-ssd'?.5:1.4,p.width-2],[x,y+p.height/2,z],p.type==='sata-ssd'?ctx.mat('#292e33',.5,.5):steel,2);
+    if(p.type==='sata-ssd') {
+      ctx.box(group,[p.length-14,.2,p.width-12],[x,y+p.height/2+.4,z],ctx.mat(p.label,.05,.8),1.5);
+      ctx.label(group,p.brand,Math.min(54,p.length-20),9,[x,y+p.height/2+.7,z-13],p.ink,'y');
+      ctx.label(group,p.text,Math.min(72,p.length-12),6,[x,y+p.height/2+.7,z+4],p.ink,'y');
+      ctx.label(group,`${part.specs.capacity} GB · SATA`,55,4,[x,y+p.height/2+.7,z+19],p.ink,'y');
+      for(const xx of [-1,1]) for(const zz of [-1,1]) ctx.screw(group,[x+xx*(p.length/2-6),y+p.height/2+.5,z+zz*(p.width/2-6)],'y',1.6);
+    } else {
     // Stamped lid relief, perimeter flange, spindle depression and mounting screws.
     ctx.box(group,[p.length-13,1.4,p.width-12],[x,y+p.height/2+1,z],ctx.mat('#969fa7',.8,.38),5);
     ctx.cylinder(group,19,.9,[x+37,y+p.height/2+2,z],steel,'y');
@@ -49,9 +58,10 @@ export function buildStorage(ctx, part) {
     ctx.label(group,p.brand,46,9,[x-21,y+p.height/2+2.34,z-26],'#fff','y');
     ctx.label(group,p.text,70,9,[x-13,y+p.height/2+2.34,z-3],'#252a2d','y');
     ctx.label(group,'SATA  6 Gb/s',46,5,[x-18,y+p.height/2+2.34,z+17],'#555b5c','y');
+    }
     const rear=x-p.length/2;
     // SATA data (7 contacts) and power (15 contacts), two separate keyed connectors.
-    const py=y-p.height/2+6;
+    const py=p.type==='sata-ssd'?y-.5:y-p.height/2+6;
     ctx.box(group,[5,5,39],[rear-1,py,z-12],black,.6);
     ctx.box(group,[5,5,18],[rear-1,py,z+22],black,.6);
     for(const [count,center,width] of [[15,z-12,34],[7,z+22,14]]) {

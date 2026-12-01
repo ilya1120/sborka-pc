@@ -1,3 +1,4 @@
+import { expansionProfiles } from './expansion-profiles.js';
 // Dimensions below are millimetres, mapped by airflow direction rather than
 // the manufacturers' inconsistent L/W labels. Fin-depth is estimated from
 // dimension drawings/photos where a separate heatsink depth is not published.
@@ -9,6 +10,7 @@ export const coolerProfiles = {
   'cooler-id-se224xts': { height: 151, width: 120, widthY: 120, depth: 75, depthX: 75, finDepth: 50, fanDiameter: 120, heatpipes: 4, fins: 55, style: 'id-xts', cap: false, offsetX: -5, blades: 9 },
   'cooler-deepcool-ag200': { height: 133, width: 119, widthY: 94, depth: 77, depthX: 77, finDepth: 52, fanDiameter: 92, heatpipes: 2, fins: 40, style: 'matrix-small', cap: false, offsetX: -2, blades: 9 },
   'cooler-deepcool-ak500': { height: 158, width: 127, widthY: 120, depth: 117, depthX: 117, finDepth: 90, fanDiameter: 120, heatpipes: 5, fins: 56, style: 'ak500', cap: true, offsetX: -19, blades: 9 },
+  ...expansionProfiles.cooler,
 };
 
 export function buildCooler(ctx, part) {
@@ -20,7 +22,7 @@ export function buildCooler(ctx, part) {
   group.userData.nominalDimensions = { height: p.height, width: p.width || p.widthY, depth: p.depth };
   const cpu = ctx.layout.board.cpu;
   const cx = cpu.x + p.offsetX, cy = cpu.y, contact = cpu.z;
-  const white = part.id === 'cooler-ag400-white';
+  const white = /white|wh\b|бел/i.test(part.id+' '+part.name);
   const alloy = ctx.mat(white ? '#e4e6e8' : '#acb1b7', white ? 0.23 : 0.78, 0.36);
   const topAlloy = ctx.mat(white ? '#f0f0ee' : '#b8bec4', white ? 0.2 : 0.82, 0.3);
   const nickel = ctx.mat(white ? '#e4e7e9' : '#a7a9ad', 0.85, 0.28);
@@ -65,7 +67,7 @@ export function buildCooler(ctx, part) {
   // passing through the fin pack, with the correct model-specific tip count.
   const pipeMat = white ? topAlloy : (p.style === 'matrix-small' ? copper : nickel);
   for (let i = 0; i < p.heatpipes; i++) {
-    const px = (i / (p.heatpipes - 1) - 0.5) * Math.min(36, p.finDepth * 0.67);
+    const px = (i / Math.max(1,p.heatpipes - 1) - 0.5) * Math.min(36, p.finDepth * 0.67);
     const legY = Math.min(37, p.widthY * 0.29);
     const top = contact + p.height - 2;
     ctx.tube(group, [
@@ -93,6 +95,7 @@ export function buildCooler(ctx, part) {
   const fanZ = contact + p.height - p.fanDiameter / 2 - 5;
   const fanX = cx + p.finDepth / 2 + 12.5;
   ctx.fan(group, [fanX, cy, fanZ], p.fanDiameter, { depth: 25, rgb: Boolean(part.appearance.rgb), color: frameColor, axis: 'x', blades: p.blades, label: part.brand === 'DeepCool' ? 'DC' : 'ID' });
+  if(p.fanCount>1) ctx.fan(group,[cx-p.finDepth/2-12.5,cy,fanZ],p.fanDiameter,{depth:25,rgb:Boolean(part.appearance.rgb),color:frameColor,axis:'x',blades:p.blades,label:part.brand.toUpperCase()});
   // Wire clips catch the rear fin edge and pass through the fan's side tabs.
   for (const side of [-1, 1]) {
     const sy = cy + side * (p.widthY / 2 + 1.2);

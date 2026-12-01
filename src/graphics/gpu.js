@@ -1,3 +1,4 @@
+import { expansionProfiles } from './expansion-profiles.js';
 import * as THREE from 'three';
 import { rearSheet, rearSocket } from './rear-io.js';
 
@@ -11,6 +12,7 @@ export const gpuProfiles = {
   'gpu-msi-5060ti-ventus': { length: 227, height: 126, thickness: 41, powerType: '8pin', powerCount: 1, powerAt: 0.68, fanCount: 2, fanDiameter: 95, blades: 7, style: 'ventus-silver', pcbLength: 187 },
   'gpu-gigabyte-5070-windforce': { length: 282, height: 110, thickness: 50, powerType: '16pin', powerCount: 1, powerAt: 0.62, fanCount: 3, fanDiameter: 80, blades: 9, style: 'windforce', pcbLength: 196 },
   'gpu-sapphire-9060xt-pulse': { length: 240, height: 111.25, thickness: 46.08, powerType: '8pin', powerCount: 1, powerAt: 0.65, fanCount: 2, fanDiameter: 95, blades: 9, style: 'pulse-9060', pcbLength: 198 },
+  ...expansionProfiles.gpu,
 };
 
 function perimeter(length, height, cut = 8) {
@@ -171,12 +173,12 @@ export function buildGPU(ctx, part) {
   ctx.screw(group, [bracketX - 3, y + 5.7, z + height - 7], 'y', 2.1);
 
   // Power sockets sit on the outward PCB edge and provide exact endpoints for cables.
-  const socketWidth = p.powerType === '16pin' ? 21 : 18;
+  const socketWidth = p.powerType === '16pin' ? 21 : p.powerType === '6pin' ? 14 : 18;
   const powerX = rear + length * p.powerAt;
   for (let n = 0; n < p.powerCount; n++) {
     const px = powerX + n * (socketWidth + 3);
     ctx.box(group, [socketWidth, 10, 12], [px, y - 3, z + height - 6], black, 0.8);
-    const pinCount = p.powerType === '16pin' ? 6 : 4;
+    const pinCount = p.powerType === '16pin' ? 6 : p.powerType === '6pin' ? 3 : 4;
     ctx.boxes(group, [2.5, 2.6, 1], Array.from({ length: pinCount * 2 }, (_, i) => [px - (pinCount - 1) * 1.65 + (i % pinCount) * 3.3, y - 5.2 + Math.floor(i / pinCount) * 4.1, z + height + 0.1]), silver);
     if (p.powerType === '16pin') ctx.boxes(group, [1.5, 1, 1], Array.from({ length: 4 }, (_, i) => [px - 4.5 + i * 3, y + 3, z + height + 0.1]), silver);
     ctx.box(group, [7, 1.8, 4], [px, y + 3, z + height - 6], black, 0.3);

@@ -1,3 +1,4 @@
+import { expansionProfiles } from './expansion-profiles.js';
 import * as THREE from 'three';
 
 // DIMM envelope dimensions; surface relief is interpreted from the product photos.
@@ -9,6 +10,7 @@ export const ramProfiles = {
   'ram-adata-d35-32-3200': { height: 34, thickness: 5.9, style: 'd35', rgb: false, color: '#272a2d', label: 'XPG' },
   'ram-patriot-steel-32-3200': { height: 44.4, thickness: 7, style: 'steel', rgb: false, color: '#777c82', label: 'VIPER STEEL' },
   'ram-kingston-beast-64-5200': { height: 34.9, thickness: 6.62, style: 'beast', rgb: false, color: '#222629', label: 'FURY  BEAST' },
+  ...expansionProfiles.ram,
 };
 
 // Extruded Y/Z heatspreader outline. The stepped outer edge is not a plain cuboid.
@@ -51,6 +53,10 @@ export function buildRAM(ctx, part) {
     for(let k=0;k<144;k++) { const yy=-63+k*.88; if(Math.abs(yy-notch)>1.7) for(const side of [-1,1]) contacts.push([x+side*.72,y+yy,base+2.8]); }
     ctx.boxes(group,[.12,.52,4.8],contacts,gold);
     for(const side of [-1,1]) {
+      if(p.style==='bare') {
+        ctx.boxes(group,[1.25,10.5,12],Array.from({length:8},(_,n)=>[x+side*1.3,y-48+n*13.6,base+18]),ctx.mat('#161b1d',.05,.7));
+        continue;
+      }
       spreader(ctx,group,x+side*(p.thickness/2-1.3),y,base,p,material);
       const sx=x+side*(p.thickness/2+.15);
       for(let rib=0;rib<5;rib++) {

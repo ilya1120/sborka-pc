@@ -1,3 +1,4 @@
+import { expansionProfiles } from './expansion-profiles.js';
 import * as THREE from 'three';
 
 // ATX dimensions in mm: length along X, width along Z, height along Y.
@@ -9,6 +10,7 @@ export const psuProfiles = {
   'psu-chieftec-bdf750c': { length: 160, width: 150, height: 86, modular: true, fanDiameter: 140, grille: 'wire', model: 'PROTON BDF-750C' },
   'psu-seasonic-bc850': { length: 140, width: 150, height: 86, modular: false, fanDiameter: 120, grille: 'diagonal', model: 'CORE BC-850' },
   'psu-deepcool-pl650d': { length: 140, width: 150, height: 86, modular: false, fanDiameter: 120, grille: 'wire', model: 'PL650D' },
+  ...expansionProfiles.psu,
 };
 
 export function buildPSU(ctx, part) {

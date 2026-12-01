@@ -287,5 +287,485 @@ export const productImages = {
     "source": "https://www.citilink.ru/product/nakopitel-ssd-samsung-pcie-4-0-x4-1tb-mz-v9s1t0bw-990-evo-plus-m-2-228-2078474/",
     "image_url": "https://cdn.citilink.ru/-vWoV8lbBerz7AB0H9aoJeEvhlAgMUEW8uRnJwagP9E/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/0c682a96-bc13-4ff3-a7d3-02c26d508d72.jpg",
     "checked_at": "2026-11-18T07:21:18.828Z"
-  }
+  },
+  "cpu-r5-5500": {
+      "path": "products/cpu-r5-5500.webp",
+      "source": "https://www.citilink.ru/product/processor-amd-ryzen-5-5500-am4-oem-100-000000457-1901493/",
+      "image_url": "https://cdn.citilink.ru/7AoW5kvNspEw90Zjd3O6vkgwTDu3AuFmF_tdi2FQ0kQ/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/d8d4254f-31d9-4fb8-a440-94bd900d6abf.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-r5-5600": {
+      "path": "products/cpu-r5-5600.webp",
+      "source": "https://www.citilink.ru/product/processor-amd-ryzen-5-5600-am4-oem-100-000000927-1970792/",
+      "image_url": "https://cdn.citilink.ru/jcCsUHk2j19vX2JiNOePH-Tle5XjGAwfXWo4xWWqVhU/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/f23a2740-2e0b-4125-a9e5-b1eae02e2dec.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-r7-5700x": {
+      "path": "products/cpu-r7-5700x.webp",
+      "source": "https://www.citilink.ru/product/processor-amd-ryzen-7-5700x-am4-oem-100-000000926-1901517/",
+      "image_url": "https://cdn.citilink.ru/InMkfJi4P6ZaqKRM0DUHTLhLF8HWYo2uiAUqOq0nhP8/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/a34edf0b-4c62-4edf-8f11-5b2d1e6a2d3b.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-r9-7900x": {
+      "path": "products/cpu-r9-7900x.webp",
+      "source": "https://www.citilink.ru/product/processor-amd-ryzen-9-7900x-am5-oem-100-000000589-1875236/",
+      "image_url": "https://cdn.citilink.ru/yyi_vgXL9bmUAMocHm6vvBonvyEGO7c5-LbnKef_dsw/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/66ee5e86-49b2-4a68-beba-b31a173806c9.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-i3-12100f": {
+      "path": "products/cpu-i3-12100f.webp",
+      "source": "https://www.citilink.ru/product/processor-intel-core-i3-12100f-lga-1700-oem-cm8071504651013-srl63-1779456/",
+      "image_url": "https://cdn.citilink.ru/X7st97wf51eaWGzykms_iN5eUhUC55kmkys3B3ThhXE/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/ce0a4a96-4aab-4640-a32f-08ec427fcd54.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-i5-14400f": {
+      "path": "products/cpu-i5-14400f.webp",
+      "source": "https://www.citilink.ru/product/processor-intel-core-i5-14400f-lga-1700-oem-cm8071504821113-srn47-2007367/",
+      "image_url": "https://cdn.citilink.ru/FqZdfOD4amr0YCpwxHVTw9ezRWBp_OFECJv2QfwIris/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/2a163111-4755-4afd-b878-c312006dcada.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-i7-14700kf": {
+      "path": "products/cpu-i7-14700kf.webp",
+      "source": "https://www.citilink.ru/product/processor-intel-core-i7-14700kf-lga-1700-oem-cm8071504820722-srn3y-1986132/",
+      "image_url": "https://cdn.citilink.ru/Go99edHu7ouMw7R0Rcj0B8VQeHGHtvdvh7RxROdyzdc/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/ddbbf773-e717-4ddb-9415-67253991881c.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-i9-14900k": {
+      "path": "products/cpu-i9-14900k.webp",
+      "source": "https://www.citilink.ru/product/processor-intel-core-i9-14900k-lga-1700-oem-cm8071505094017-srn48-1986133/",
+      "image_url": "https://cdn.citilink.ru/o9i_Q8pgiDBLWPiM_g5UIYtW3nF56XGy6edfDWAt7ZI/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/ea051e1c-32b4-571b-b811-9eb363cd81b2.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-asus-b550m-k": {
+      "path": "products/mb-asus-b550m-k.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-asus-prime-b550m-k-socketam4-amd-b550-matx-ret-1384319/",
+      "image_url": "https://cdn.citilink.ru/C99UfctO1nXkXZYYvfh7VnyQ60oQZYMOa1DI0rCrRjM/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/97acf7c4-fa71-54e2-8a93-f977cc8f69f8.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-msi-b550m-pro-vdh": {
+      "path": "products/mb-msi-b550m-pro-vdh.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-msi-b550m-pro-vdh-wifi-socketam4-amd-b550-matx-ret-1410228/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-gigabyte-b550m-k": {
+      "path": "products/mb-gigabyte-b550m-k.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b550m-k-socketam4-amd-b550-matx-ret-1896764/",
+      "image_url": "https://cdn.citilink.ru/8M_PTMVAdoRLepx5_DRAO6nx0vzZQLxrl2lNMwu0zu4/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/28b88382-5161-4e73-ab0b-4e97555050e5.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-asrock-b550m-pro4": {
+      "path": "products/mb-asrock-b550m-pro4.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-asrock-b550m-pro4-socketam4-amd-b550-matx-ret-1399214/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-asus-tuf-b650-plus": {
+      "path": "products/mb-asus-tuf-b650-plus.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-asus-tuf-gaming-b650-plus-socketam5-amd-b650-atx-re-1871411/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-msi-b850-tomahawk": {
+      "path": "products/mb-msi-b850-tomahawk.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-msi-mag-b850-tomahawk-wifi-socket-am5-amd-b850-4xdd-2159219/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-gigabyte-b650-eagle-ax": {
+      "path": "products/mb-gigabyte-b650-eagle-ax.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-gigabyte-b650-eagle-ax-socketam5-amd-b650-4xddr5-at-2001003/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-asus-h610m-k-d4": {
+      "path": "products/mb-asus-h610m-k-d4.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-asus-prime-h610m-k-d4-lga-1700-intel-h610-matx-ret-1669380/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-msi-h610m-e-ddr4": {
+      "path": "products/mb-msi-h610m-e-ddr4.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-msi-pro-h610m-e-ddr4-lga-1700-intel-h610-matx-ret-1845409/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "mb-asrock-b760m-pro-rs": {
+      "path": "products/mb-asrock-b760m-pro-rs.webp",
+      "source": "https://www.citilink.ru/product/materinskaya-plata-asrock-b760m-pro-rs-lga-1700-intel-b760-matx-ret-1936647/",
+      "image_url": "",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-r5-8600g": {
+      "path": "products/cpu-r5-8600g.webp",
+      "source": "https://www.citilink.ru/product/processor-amd-ryzen-5-8600g-am5-oem-100-000001237-2005599/",
+      "image_url": "https://cdn.citilink.ru/PO66glrjrlgxs6rc-aqAPB1Dw3kFUZ_sSSXfRzqbNos/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/fa1f7b3d-d665-4542-b6d2-d90327c0d2da.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cpu-r7-8700f": {
+      "path": "products/cpu-r7-8700f.webp",
+      "source": "https://www.citilink.ru/product/processor-amd-ryzen-7-8700f-am5-100-000001590-4-1ghz-oem-2053670/",
+      "image_url": "https://cdn.citilink.ru/uAm51q796G1twwrOA6vB0VDhvgrGpitkw4ZvjHWYQ4Q/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/d143f9a1-3558-48e9-9ecb-d771c54c0db1.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-kingston-fury-beast-32-гб-ddr5-kf564c32b": {
+      "path": "products/ram-kingston-fury-beast-32-гб-ddr5-kf564c32b.webp",
+      "source": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6400mhz-kingston-kf564c32bweak2-32-fury-beast-rgb-r-2024698/",
+      "image_url": "https://cdn.citilink.ru/rj51L99QUt_1BcAdBajYaHD70sKyK_AihWUXLnxs2Iw/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/3038ffff-9769-483d-aec2-4d229f9e8d9f.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-kingston-fury-beast-black-expo-64-гб-ddr": {
+      "path": "products/ram-kingston-fury-beast-black-expo-64-гб-ddr.webp",
+      "source": "https://www.citilink.ru/product/pamyat-ddr5-2x32gb-5200mhz-kingston-kf552c40bb2k2-64-fury-beast-black-2126652/",
+      "image_url": "https://cdn.citilink.ru/8-Wa97ft6dNPAaOVeLpWr_pbb8E3Xl_DOqY-gRgCK7I/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/bfe15161-7b37-48bf-858f-b57710d7af1c.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-kingston-fury-beast-128-гб-ddr5-kf556c40": {
+      "path": "products/ram-kingston-fury-beast-128-гб-ddr5-kf556c40.webp",
+      "source": "https://www.citilink.ru/product/pamyat-ddr5-4x32gb-5600mhz-kingston-kf556c40bwak4-128-fury-beast-rgb-r-2024825/",
+      "image_url": "https://cdn.citilink.ru/Pst8YWVe-AY_RXmzTa4e4pi6EfOo3ppBpzF8ElFY-A8/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/67d6cab5-3f68-43ce-82ec-d4ee016a63f1.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-kingston-fury-beast-64-гб-ddr5-kf552c40b": {
+      "path": "products/ram-kingston-fury-beast-64-гб-ddr5-kf552c40b.webp",
+      "source": "https://www.citilink.ru/product/operativnaya-pamyat-kingston-fury-beast-kf552c40bbak2-64-ddr5-2x-32gb-2000444/",
+      "image_url": "https://cdn.citilink.ru/WzpPWD-gjQRuFHLt5SczdIZTD5mzsbKDioR_gmFmTDA/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/d8e9fcfd-5643-4c42-aca7-140fa959aab9.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-digma-32-гб-ddr5": {
+      "path": "products/ram-digma-32-гб-ddr5.webp",
+      "source": "https://www.citilink.ru/product/operativnaya-pamyat-digma-ddr5-1x-32gb-4800mgc-dlya-noutbukov-so-dimm-2005544/",
+      "image_url": "https://cdn.citilink.ru/QaF0eGV8MMTV42xX49CY5o8YdROWqeUcfqMwkFBfCZM/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/797c1aa8-9d26-42fd-a294-bf7c80e48466.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-kingston-fury-beast-32-гб-ddr5-kf560c30b": {
+      "path": "products/ram-kingston-fury-beast-32-гб-ddr5-kf560c30b.webp",
+      "source": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6000mhz-kingston-kf560c30bwek2-32-fury-beast-rtl-pc-2024553/",
+      "image_url": "https://cdn.citilink.ru/GaJXuCf0ZUlrnvNR5d5TTL7gK5UcRgqu0o9Kb4lM0Ts/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/dd3ba9ce-b337-426a-8b0b-ec011114948f.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-patriot-viper-xtreme-5-32-гб-ddr5-pvxr53": {
+      "path": "products/ram-patriot-viper-xtreme-5-32-гб-ddr5-pvxr53.webp",
+      "source": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6400mhz-patriot-pvxr532g64c32km-viper-xtreme-5-rgb-2067797/",
+      "image_url": "https://cdn.citilink.ru/9d2Zn7X-7q0pxP2jQwZbezJhfSyjUTb7loWw6fHH7FE/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/fd57ce9d-6d3f-466d-b6ee-aacb28453785.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-kingston-fury-beast-white-expo-32-гб-ddr": {
+      "path": "products/ram-kingston-fury-beast-white-expo-32-гб-ddr.webp",
+      "source": "https://www.citilink.ru/product/pamyat-ddr5-2x16gb-6000mhz-kingston-kf560c36bwe2ak2-32-fury-beast-whit-2071793/",
+      "image_url": "https://cdn.citilink.ru/LW1m2uve1W-sXDKpE2-VMkHGoGnXiibb77aAWYE5K38/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/8bb33167-b276-494f-b676-88f6670868dd.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-patriot-viper-elite-5-ultra-64-гб-ddr5-v": {
+      "path": "products/ram-patriot-viper-elite-5-ultra-64-гб-ddr5-v.webp",
+      "source": "https://www.citilink.ru/product/pamyat-ddr5-2x32gb-6000mhz-patriot-veu564g6028k-viper-elite-5-ultra-rt-2122559/",
+      "image_url": "https://cdn.citilink.ru/yIhQSQkNmREEfBmhJMpdz5V6fjnZeDuiawLiDMRZa-c/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/c8d86091-912f-4238-906f-954a1ebd6789.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "ram-kingston-valueram-32-гб-ddr5-kvr56s46bd8": {
+      "path": "products/ram-kingston-valueram-32-гб-ddr5-kvr56s46bd8.webp",
+      "source": "https://www.citilink.ru/product/operativnaya-pamyat-kingston-valueram-kvr56s46bd8-32-ddr5-1x-32gb-5600-2001533/",
+      "image_url": "https://cdn.citilink.ru/Br95L5F15mFuKoTYqaplboK9vyUWynzuLX835e0Sj9w/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/89122ed4-ff3e-4869-a930-db751b0c87e8.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-gigabyte-rx-7600-gaming-oc-8gd": {
+      "path": "products/gpu-gigabyte-rx-7600-gaming-oc-8gd.webp",
+      "source": "https://www.citilink.ru/product/videokarta-gigabyte-amd-radeon-rx-7600-gv-r76gaming-oc-8gd-8gb-gaming-1930100/",
+      "image_url": "https://cdn.citilink.ru/ofOsM8PoYKEyho-lRWRvEBlMNdUdq5B_WhVx9ZlHeZ8/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/7f5025b0-8d85-4e22-9070-798c97dbf56c.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-afox-gtx-1650": {
+      "path": "products/gpu-afox-gtx-1650.webp",
+      "source": "https://www.citilink.ru/product/videokarta-afox-pci-e-3-0-gtx1650-nv-gtx1650-4gb-128bit-gddr6-1410-120-2175213/",
+      "image_url": "https://cdn.citilink.ru/cl-rtbF1mUIKQvbpFZldUf3-GmSyRXrCBpWfOmxNRCI/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/67d5040d-d7e1-4a62-a705-03c9b7181940.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-gigabyte-rtx-3060-gaming-oc-12gd": {
+      "path": "products/gpu-gigabyte-rtx-3060-gaming-oc-12gd.webp",
+      "source": "https://www.citilink.ru/product/videokarta-gigabyte-nvidia-geforce-rtx-3060-gv-n3060gaming-oc-12gd-2-0-1531394/",
+      "image_url": "https://cdn.citilink.ru/F4RpOLamMEaXxYfnz7D3CwqB-kI8Df0TOhnqDm89zms/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/e1f82f75-265d-4008-bee1-2b3151719628.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-msi-rtx-3060-ventus-2x": {
+      "path": "products/gpu-msi-rtx-3060-ventus-2x.webp",
+      "source": "https://www.citilink.ru/product/videokarta-msi-nvidia-geforce-rtx-3060-rtx-3060-ventus-2x-12g-oc-12gb-1475891/",
+      "image_url": "https://cdn.citilink.ru/uIGUUezkM61yLAj7rUmkGIkfNBelv3UHaeKTmwP75y0/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/ed818dc0-8405-41bf-82cd-ab92b64389ed.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-asus-rtx-3060-dual-rtx3060-o12g-v2": {
+      "path": "products/gpu-asus-rtx-3060-dual-rtx3060-o12g-v2.webp",
+      "source": "https://www.citilink.ru/product/videokarta-asus-nvidia-geforce-rtx-3060-dual-rtx3060-o12g-v2-lhr-12gb-1543629/",
+      "image_url": "https://cdn.citilink.ru/ox3qN2zAp1sBRVvPFwVzZFUqLJpNaPRLBkTypMQZ8rM/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/f1665a3c-2c53-4aca-9705-23529fb3fc35.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-gigabyte-rtx-3060-nvidia": {
+      "path": "products/gpu-gigabyte-rtx-3060-nvidia.webp",
+      "source": "https://www.citilink.ru/product/videokarta-gigabyte-nvidia-geforce-rtx-3060-gv-n3060wf2oc-12gd-2-0-12g-1913446/",
+      "image_url": "https://cdn.citilink.ru/lENaqm9Y5JWp4RC12PlL9HjZ2aXGKpQD8KKwDRy7pPg/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/dc93fc16-be0a-4d6a-8753-d881590a43d2.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-palit-rtx-3060-infinity-2": {
+      "path": "products/gpu-palit-rtx-3060-infinity-2.webp",
+      "source": "https://www.citilink.ru/product/videokarta-palit-pci-e-4-0-pa-rtx3060-infinity-2-oc-nv-rtx3060-12gb-19-2192810/",
+      "image_url": "https://cdn.citilink.ru/4cMFraDhiI1uvhbrXvsnLDPFQARqZfko2-XxAysdLMk/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/94c7b4d4-92d4-526f-8951-0dddf49162c4.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-afox-rtx-3060ti": {
+      "path": "products/gpu-afox-rtx-3060ti.webp",
+      "source": "https://www.citilink.ru/product/videokarta-afox-pci-e-4-0-af3060ti-8192d6-nv-rtx3060ti-8gb-256bit-gddr-2241803/",
+      "image_url": "https://cdn.citilink.ru/0VetHKCqwgCQ0HftdiZN0jOoBgMT0WPbpBWB1FFGejc/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/8c70a073-fbbd-59a0-830a-a7152dfa8836.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-biostar-rtx-3060-nvidia": {
+      "path": "products/gpu-biostar-rtx-3060-nvidia.webp",
+      "source": "https://www.citilink.ru/product/videokarta-biostar-pci-e-rtx3060-12gb-nv-rtx3060-12gb-128bit-gddr6-132-2095796/",
+      "image_url": "https://cdn.citilink.ru/6XXMleWk-gPmfSX6w4y4sDCAo3AeDKvbGmzO7E93BqM/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/ab4646c0-243b-4810-aa92-e81218923b08.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "gpu-asus-rtx-3050-dual-rtx3050-o8g-v2": {
+      "path": "products/gpu-asus-rtx-3050-dual-rtx3050-o8g-v2.webp",
+      "source": "https://www.citilink.ru/product/videokarta-asus-nvidia-geforce-rtx-3050-dual-rtx3050-o8g-v2-8gb-dual-g-1971646/",
+      "image_url": "https://cdn.citilink.ru/17eBy-fUZfK8vMnkw1tmeMf1pDePEahCx_wpND2fIVU/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/d1a7d7d8-a708-4115-9608-3a05d800fa6d.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-kingspec-xf-1tb-1-тб": {
+      "path": "products/sto-kingspec-xf-1tb-1-тб.webp",
+      "source": "https://www.citilink.ru/product/ssd-nakopitel-kingspec-xf-1tb-1tb-m-2-2280-pcie-4-0-x4-nvme-1742088/",
+      "image_url": "https://cdn.citilink.ru/sHsrKmeOn4y_gpctRfDQwOvljAuKVV8ULoiOTYeJauQ/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/de937ccc-10f4-40e5-a99a-bca5ac991f71.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-patriot-p320-p320p1tbm28-1-тб": {
+      "path": "products/sto-patriot-p320-p320p1tbm28-1-тб.webp",
+      "source": "https://www.citilink.ru/product/nakopitel-ssd-patriot-pcie-3-0-x4-1tb-p320p1tbm28-p320-m-2-2280-2058797/",
+      "image_url": "https://cdn.citilink.ru/g0P42eMSb6qAuPcL0af7M1YtKIVI41oV5S9wqZFGyCo/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/836f96d9-c6e3-495b-be35-b587f46bb979.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-patriot-pv563hp1tbm28h-1-тб": {
+      "path": "products/sto-patriot-pv563hp1tbm28h-1-тб.webp",
+      "source": "https://www.citilink.ru/product/nakopitel-ssd-patriot-pcie-5-0-x4-1tb-pv563hp1tbm28h-pv563-m-2-2280-2234098/",
+      "image_url": "https://cdn.citilink.ru/V9RkVUITU-6HfYbLfMq9K_Y0ZpXZZeuCEtjr_94JufE/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/8b694fb8-2008-5748-ae2f-c9a4637bfddd.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-patriot-viper-vp4300-lite-vp4300l1tbm28h": {
+      "path": "products/sto-patriot-viper-vp4300-lite-vp4300l1tbm28h.webp",
+      "source": "https://www.citilink.ru/product/ssd-nakopitel-patriot-viper-vp4300-lite-vp4300l1tbm28h-1tb-m-2-2280-pc-1981327/",
+      "image_url": "https://cdn.citilink.ru/IxWHF6d-rgNuGInYcWWG6CaCgabFoVrPynJ2SwhpK1Q/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/ee59ef1e-580d-42e7-befc-1f318205851c.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-patriot-p300-p300p1tbm28-1-тб": {
+      "path": "products/sto-patriot-p300-p300p1tbm28-1-тб.webp",
+      "source": "https://www.citilink.ru/product/ssd-nakopitel-patriot-p300-p300p1tbm28-1tb-m-2-2280-pcie-3-0-x4-nvme-1390077/",
+      "image_url": "https://cdn.citilink.ru/AACA_TpgAlirysI1i9dyCubNoANNugtJncVFyNt481A/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/8f019276-03f0-4272-9954-fc483a7a929d.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-crucial-p310-1-тб": {
+      "path": "products/sto-crucial-p310-1-тб.webp",
+      "source": "https://www.citilink.ru/product/nakopitel-ssd-crucial-pcie-4-0-x4-1tb-ct1000p310ssd2-p310-m-2-2230-2130536/",
+      "image_url": "https://cdn.citilink.ru/Q67vUPQ0uVmydPv_1PJ5BmDsrb7D3u7dg1vw7g-30iw/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/e0633265-2f65-442f-aaa6-18cd8edf1458.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-crucial-p510-1-тб": {
+      "path": "products/sto-crucial-p510-1-тб.webp",
+      "source": "https://www.citilink.ru/product/nakopitel-ssd-crucial-pcie-4-0-x4-1tb-ct1000p510ssd8-p510-m-2-2280-2125771/",
+      "image_url": "https://cdn.citilink.ru/Nm2gFzs9X_zqSJ9WQeunWYeFv5lmtFQwU4WwJsMxAMI/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/b3b90a3c-13be-4f8e-9c94-d9c3d6dd6e23.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-a-data-legend-900-pro-sleg-900p-1tcs-1-т": {
+      "path": "products/sto-a-data-legend-900-pro-sleg-900p-1tcs-1-т.webp",
+      "source": "https://www.citilink.ru/product/nakopitel-ssd-a-data-pcie-4-0-x4-1tb-sleg-900p-1tcs-legend-900-pro-m-2-2101465/",
+      "image_url": "https://cdn.citilink.ru/H2-fizWSBC2-c48hP8USBD3ioy5ffYULpNr_OKSLW7o/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/077de272-b9d4-434c-ab3f-63ebba1c2f77.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-agi-ai818-agi1t0g43ai818-1-тб": {
+      "path": "products/sto-agi-ai818-agi1t0g43ai818-1-тб.webp",
+      "source": "https://www.citilink.ru/product/nakopitel-ssd-agi-pcie-4-0-x4-1tb-agi1t0g43ai818-ai818-m-2-2280-2161025/",
+      "image_url": "https://cdn.citilink.ru/7cTElpLLYVByj6kcUVesNS7AcGdi_uhRBN7BPbFNdS0/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/6e517b1b-f0e6-5027-8a79-5c35fb605388.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "sto-netac-nt01nv3000q-1t0-e4x-1-тб": {
+      "path": "products/sto-netac-nt01nv3000q-1t0-e4x-1-тб.webp",
+      "source": "https://www.citilink.ru/product/nakopitel-ssd-netac-pcie-3-0-x4-1tb-nt01nv3000q-1t0-e4x-m-2-2280-2141513/",
+      "image_url": "https://cdn.citilink.ru/CrNQgd9gnDi0uu7lC8yjA1tEEK_c6xDSAr7hc-mE-tE/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/11d1b724-fe6b-4104-95b9-06ae7d8bbfdb.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-bloody-bd-ps650b-650-вт": {
+      "path": "products/psu-bloody-bd-ps650b-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-bloody-atx-650w-bd-ps650b-80-bronze-20-4pin-apfc-120mm-f-2043705/",
+      "image_url": "https://cdn.citilink.ru/DUMottvSrpFd_j0v-d_8hkTrS1l0lL5N4EBL_SrnCg0/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/d3a83606-352d-4aa3-aab0-bcd1825580a6.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-deepcool-pf650-650-вт": {
+      "path": "products/psu-deepcool-pf650-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-pf650-80-white-20-4pin-apfc-120mm-fan-2091601/",
+      "image_url": "https://cdn.citilink.ru/zaaAmzluobHn_fuslgXuyma3iprKaFdbsCHvdLpdnMA/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/bf4a0c54-7ff3-4b44-aa31-526f2caaf11b.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-formula-fv-650gm-gen-5-650-вт": {
+      "path": "products/psu-formula-fv-650gm-gen-5-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-formula-atx-650w-fv-650gm-gen-5-80-gold-20-4pin-apfc-120-2151618/",
+      "image_url": "https://cdn.citilink.ru/BP1Td5aXI-f_bjyRxtL5M-6cDozOZYSTHSDfWKzTSDg/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/eaf55de3-fc06-4608-8c6a-d7d790d832ea.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-thermaltake-litepower-650-вт": {
+      "path": "products/psu-thermaltake-litepower-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-thermaltake-lt-650p-650vt-120mm-chernyi-retail-ps-ltp-06-305161/",
+      "image_url": "https://cdn.citilink.ru/6X4v43CwF6Shftq608hoIgZvdxuLNmIpzmZcluaGvR8/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/996d129e-4a35-417f-bc5b-849c6648208d.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-formula-fv-650bd-650-вт": {
+      "path": "products/psu-formula-fv-650bd-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-formula-atx-550w-fv-650bd-80-bronze-20-4pin-apfc-120mm-f-2151563/",
+      "image_url": "https://cdn.citilink.ru/s8nyOJOz7n7iUvyQDmi2oA6bwd1jRd2boLGklJ3nAjw/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/8761dffa-81b1-441e-bb0e-31c23e1d9e19.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-formula-fv-650wd-650-вт": {
+      "path": "products/psu-formula-fv-650wd-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-formula-atx-650w-fv-650wd-80-white-20-4pin-apfc-120mm-fa-2151250/",
+      "image_url": "https://cdn.citilink.ru/PeFtxxXvgLHS9kifd7y48E5SzukosD2i6zssOtbh3Xs/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/7931cc62-9ec6-40c8-941b-0f70b75679d4.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-digma-dpsu-650w-650-вт": {
+      "path": "products/psu-digma-dpsu-650w-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-digma-atx-650w-dpsu-650w-20-4pin-120mm-fan-4xsata-rtl-2088011/",
+      "image_url": "https://cdn.citilink.ru/4W3TkmDcaAjhj7Xj0mvZHyiycODlvpJOKBzBOswwffs/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/554b4f20-11e3-4a61-9a92-c9629a7fd542.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-chieftec-compact-csn-650c-650-вт": {
+      "path": "products/psu-chieftec-compact-csn-650c-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-chieftech-atx-650w-compact-csn-650c-80-gold-24-4-4pin-ap-1737339/",
+      "image_url": "https://cdn.citilink.ru/TMkxyuEycgxnOfgSoLScQ1HBuqRAXjtNnhsyBK0wsxo/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/bdfd0cb5-17e5-4544-8aec-13006fa4f808.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-deepcool-gamerstorm-pn650m-650-вт": {
+      "path": "products/psu-deepcool-gamerstorm-pn650m-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-deepcool-atx-650w-gamerstorm-pn650m-80-gold-20-4pin-apfc-2159052/",
+      "image_url": "https://cdn.citilink.ru/1-B7bTN3J2EwQOvMjwPJ5VFAKPJIwCHw0sTMCuI_hBU/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/926a30fa-3c10-4bdc-8996-7b3f8dc5df33.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "psu-digma-dpsu-650w-wh-650-вт": {
+      "path": "products/psu-digma-dpsu-650w-wh-650-вт.webp",
+      "source": "https://www.citilink.ru/product/blok-pitaniya-digma-atx-650w-dpsu650w-wh-80-plus-white-20-4pin-apfc-12-2067723/",
+      "image_url": "https://cdn.citilink.ru/TYrc6yJ9e354mqo6Lqh023HoO2lX4qwCAaczfAilYLc/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/b8c96d92-bd2f-4381-b8f2-5da1aca5fe24.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-bloody-bd-cc109-atx": {
+      "path": "products/cse-bloody-bd-cc109-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-bloody-bd-cc109-chernyi-bez-bp-atx-5x120mm-2xusb2-0-1xusb3-0-au-2045977/",
+      "image_url": "https://cdn.citilink.ru/ksCzoR4NhBXsHLcyS2ZFunJuToO-E_Mts_QR9ZfECPw/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/fcb0e3ea-3a65-45ec-a8b7-9b133ebe8165.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-lian-li-lancool-iii-rgb-atx": {
+      "path": "products/cse-lian-li-lancool-iii-rgb-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-atx-lian-li-lancool-iii-rgb-midi-tower-bez-bp-chernyi-g99-lan3r-2008163/",
+      "image_url": "https://cdn.citilink.ru/_IdgoadiRx24LVstksH4UdhYR9hHH4if9e3AJGbupHA/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/f9251e9b-238d-40a8-ae02-ff28f4eef81c.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-lian-li-lancool-216-без-rgb-atx": {
+      "path": "products/cse-lian-li-lancool-216-без-rgb-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-atx-lian-li-lancool-216-bez-rgb-midi-tower-bez-bp-chernyi-g99-l-2008408/",
+      "image_url": "https://cdn.citilink.ru/wxUUVuJ10oQS03OSnpcpoDO-Eu986Oshj--9q-X5voU/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/475864fa-f610-4c4b-80a9-65987a6cd9ee.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-zalman-t6-atx": {
+      "path": "products/cse-zalman-t6-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-atx-zalman-zm-t6-midi-tower-bez-bp-chernyi-1136754/",
+      "image_url": "https://cdn.citilink.ru/WSvLYTgULDzVu8OCjjzvg5CreQPm6AEpBqu65fxw5fo/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/62a394ad-a4ff-4841-a70b-8910202b608d.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-zalman-s3-atx": {
+      "path": "products/cse-zalman-s3-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-atx-zalman-s3-midi-tower-bez-bp-chernyi-s3-black-1112926/",
+      "image_url": "https://cdn.citilink.ru/q8YE_9WTqDQ58lcm1rNkTU51j9PqdpSXGo4N6qu0k9s/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/4bc04a3c-578c-4497-bdc7-de0730f52d89.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-lian-li-o11-dynamic-evo-rgb-atx": {
+      "path": "products/cse-lian-li-o11-dynamic-evo-rgb-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-lian-li-o11-dynamic-evo-rgb-chernyi-bez-bp-atx-8x120mm-5x140mm-2015492/",
+      "image_url": "https://cdn.citilink.ru/W68EoDayD_umPWYSa4G-S3zhzIgN50MhFrqMe64aN4s/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/03ce6605-653b-46e9-a80f-2cad5fdbb499.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-formula-crystal-z7-pa-e-atx": {
+      "path": "products/cse-formula-crystal-z7-pa-e-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-formula-crystal-z7-pa-chernyi-bez-bp-atx-5x120mm-1xusb3-0-1xusb-2141941/",
+      "image_url": "https://cdn.citilink.ru/wwaENI-F_bmZo3_6NTmHiE7h_j1pmxlotmtoxaUu-eY/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/7ac01d29-cab2-4eb3-b310-f10d7194b92c.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-lian-li-lancool-iii-atx": {
+      "path": "products/cse-lian-li-lancool-iii-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-atx-lian-li-lancool-iii-full-tower-bez-bp-chernyi-g99-lan3x-00-2008103/",
+      "image_url": "https://cdn.citilink.ru/MLWNezd0ZJhqA1V7RH2-1P6Deo8-cZbg8BIjmxIFTyM/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/963a4a93-de77-4684-ad4f-294aed356d46.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-zalman-n4-rev-1-atx": {
+      "path": "products/cse-zalman-n4-rev-1-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-atx-zalman-n4-rev-1-midi-tower-bez-bp-chernyi-n4-rev-1-black-1917413/",
+      "image_url": "https://cdn.citilink.ru/Qs-Bq9WYjjxxkPs0WvB7nGJ_woOXa5xuD6NMzQOQBNk/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/d513bced-29db-401a-a34b-0235b4a1b15f.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "cse-digma-dcc-md301-atx": {
+      "path": "products/cse-digma-dcc-md301-atx.webp",
+      "source": "https://www.citilink.ru/product/korpus-digma-dcc-md301-chernyi-bez-bp-atx-2xusb2-0-audio-2018277/",
+      "image_url": "https://cdn.citilink.ru/Uw_WGHb2zq64S3CZMTLzsjRD7-olNl3eNIv5U6qdOyM/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/ac42eaf3-27d9-4edb-aa26-990236b7553e.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-pccooler-r400": {
+      "path": "products/clr-pccooler-r400.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-pccooler-r400-bk-soc-am5-am4-1151-1200-1-2055162/",
+      "image_url": "https://cdn.citilink.ru/TIxxqXkPW-M4uUDm-2IS-WoIEuxn6iekh44DZrx7nBw/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/d1e68faf-e64d-5b63-8d79-f8c2f3fd3fe1.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-deepcool-assassin-iv": {
+      "path": "products/clr-deepcool-assassin-iv.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-assassin-iv-soc-am5-am4-1151-12-2023049/",
+      "image_url": "https://cdn.citilink.ru/eOz_DalNmSjaxlLFSuu2UV4l1pjtVPpXxe-MQi5IJug/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/5138a282-b240-4759-b8a0-36c89a6f7ccb.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-deepcool-ak400": {
+      "path": "products/clr-deepcool-ak400.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ak400-120mm-ret-1999698/",
+      "image_url": "https://cdn.citilink.ru/_eZhRliwwZZqhH6cTDGsVQTIhwDfqmZS-BFpQEPGGbY/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/5c2a79ca-e411-4e44-a2e5-c785cb45bc6e.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-deepcool-ak620": {
+      "path": "products/clr-deepcool-ak620.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ak620-120mm-ret-1999667/",
+      "image_url": "https://cdn.citilink.ru/me9DUqOqSmUkzYOVN0MwcwuDQNxmgjc-ts8fkf8TlUk/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/76f46220-e7ec-46a4-8eb8-57fb2999ba98.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-deepcool-ag300": {
+      "path": "products/clr-deepcool-ag300.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag300-92mm-ret-1973495/",
+      "image_url": "https://cdn.citilink.ru/Jmpzt7M6l-nxrSN5P3BFPzbAaxlVS08iZOKpxrJcGp0/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/c27b7218-cc6f-4f4e-8424-f4431ba0e579.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-exegate-ex293439rus": {
+      "path": "products/clr-exegate-ex293439rus.webp",
+      "source": "https://www.citilink.ru/product/ventilyator-exegate-ex293439rus-ex293439rus-1867192/",
+      "image_url": "https://cdn.citilink.ru/fjwZ_DeXPLVdztvvXso227YsMq9L5Uy2xS_8rBZsx48/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/6bad63ca-e0df-43ea-9388-001084fb1caf.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-id-cooling-se-224-xts": {
+      "path": "products/clr-id-cooling-se-224-xts.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-id-cooling-se-224-xts-soc-am5-am4-1200-1-2166665/",
+      "image_url": "https://cdn.citilink.ru/Dj_6gPH4EPNLmrZDVz2keR1aGYSY_rdaM7n08ksgcQU/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/34227bbb-f551-4065-ab59-e74e037a5b35.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-deepcool-ak620-g2": {
+      "path": "products/clr-deepcool-ak620-g2.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ak620-g2-soc-am5-am4-1200-1700-2156844/",
+      "image_url": "https://cdn.citilink.ru/IJknBfccPp4AindGLju_SFXFpxKJJ5aWPtsZXUThOYE/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/1154d5b5-3c6a-48fa-a531-a466edc67f84.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-deepcool-ag620-g2": {
+      "path": "products/clr-deepcool-ag620-g2.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag620-g2-soc-am5-am4-1200-1700-2156841/",
+      "image_url": "https://cdn.citilink.ru/hZbk-D8Rpmeu55cqV3YxuCIl2Gv6bZt6_aONPuEJcaQ/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/ee577a68-6d0a-48cd-b463-77b34e7dcdc7.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
+  "clr-deepcool-ag400-g2": {
+      "path": "products/clr-deepcool-ag400-g2.webp",
+      "source": "https://www.citilink.ru/product/ustroistvo-ohlazhdeniya-kuler-deepcool-ag400-g2-soc-am5-am4-1200-1700-2156839/",
+      "image_url": "https://cdn.citilink.ru/3QuKXn0CcHMG_vNv0IuMoWVMThTAWpAWWFoE0BWTJRo/resizing_type:fit/gravity:sm/width:250/height:250/plain/product-images/671cf23b-77c8-474a-9b7a-a8d626be2f55.jpg",
+      "checked_at": "2026-11-23T12:00:00Z"
+  },
 };

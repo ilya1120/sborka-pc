@@ -40,7 +40,7 @@ export function buildCables(ctx) {
     if (ctx.parts.gpu) for (const [index, key] of ['gpuPower', 'gpuPower2'].entries()) {
       const end = p[key]; if (!end) continue;
       const exit = p.shroudExit || [ctx.layout.gpu.power.x, c.shellBase + 23, 35];
-      loom(`GPU power ${index + 1}`, p.psuGPU || source, end, [[sideX - 15, sy, rearZ], [exit[0] + index * 14, exit[1] - 13, 20], [exit[0] + index * 14, exit[1] + 20, 40], [end[0], end[1] - 48, end[2] + 18], [end[0], end[1] - 12, end[2] + 20]], ctx.layout.gpu.profile.powerType === '16pin' ? 12 : 8, .85, 1.8);
+      loom(`GPU power ${index + 1}`, p.psuGPU || source, end, [[sideX - 15, sy, rearZ], [exit[0] + index * 14, exit[1] - 13, 20], [exit[0] + index * 14, exit[1] + 20, 40], [end[0], end[1] - 48, end[2] + 18], [end[0], end[1] - 12, end[2] + 20]], ctx.layout.gpu.profile.powerType === '16pin' ? 12 : ctx.layout.gpu.profile.powerType === '6pin' ? 6 : 8, .85, 1.8);
     }
     loom('SATA power', source, p.sataPower, [[sideX, sy, rearZ], [sideX, c.shellBase + 21, -25]], 5, .65, 1.4);
   }

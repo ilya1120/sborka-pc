@@ -97,7 +97,6 @@ app.innerHTML = `
       </section>
     </div>
     <section class="component-strip" aria-label="Категории комплектующих">${categories.map(category => `<button data-category="${category.id}"><span class="category-icon">${icon(category.icon)}</span><span>${category.short}</span>${icon('plus', 'small-plus')}</button>`).join('')}</section>
-    <footer><span>СБОРКА <span class="footer-separator">/</span> Учебный проект</span><span id="connection-label">Каталог для знакомства · примерные цены</span><button class="footer-link" id="about-open">О проекте</button></footer>
   </main>`;
 
 function toast(message) {
@@ -434,7 +433,13 @@ function showProductEditor(existing = null) {
 
 async function refreshCatalog() {
   const rows = await loadCatalog();
-  if (rows !== null) { catalog = rows; cloudReady = true; renderBuild(); }
+  if (rows === null) return;
+  // Каталог поставляется вместе с сайтом, база дополняет его и переопределяет изменённые товары.
+  const byId = new Map(initialProducts.map(item => [item.id, item]));
+  for (const row of rows) byId.set(row.id, row);
+  catalog = [...byId.values()];
+  cloudReady = true;
+  renderBuild();
 }
 
 app.addEventListener('click', event => {
@@ -494,10 +499,6 @@ document.querySelector('#new-build').onclick = () => {
   body.querySelector('#start-empty').onclick = () => start(false);
   body.querySelector('#start-example').onclick = () => start(true);
 };
-document.querySelector('#about-open').onclick = () => {
-  const body = openPanel('О проекте');
-  body.innerHTML = '<p class="description">СБОРКА — учебный каталог комплектующих с визуальным конфигуратором ПК. Соберите компьютер, проверьте основные параметры совместимости и сохраните конфигурацию.</p><p class="muted">3D-модели параметрические: учитываются длина видеокарты, высота кулера, количество вентиляторов и цвет. Точные формы конкретного артикула нужно сверять с производителем. Расчёт мощности приблизительный.</p><p class="muted">Начальные цены демонстрационные. Для DNS доступна ссылка на поиск. Автоматическое получение цен требует подключения источника данных.</p><p class="muted">Черновик хранится в этом браузере. Сохранённые сборки доступны после входа, хранятся в PostgreSQL и доступны только владельцу.</p>';
-};
 panel.addEventListener('click', event => { if (event.target === panel) { const rect = panel.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) panel.close(); } });
 
 try { scene = new PCScene(document.querySelector('#scene'), showCatalog); }
@@ -525,9 +526,7 @@ if (database) {
       if (event === 'SIGNED_OUT') currentBuildId = null;
     }, 0);
   });
-  refreshCatalog().then(() => {
-    document.querySelector('#connection-label').textContent = 'PostgreSQL подключена · личные сборки в облаке';
-  }).catch(() => { toast('Каталог базы недоступен. Показан учебный пример.'); });
+  refreshCatalog().catch(() => { toast('Каталог базы недоступен. Показан учебный пример.'); });
   const authError = new URLSearchParams(location.hash.slice(1)).get('error_description');
   if (authError) toast('Ссылка для входа устарела. Запросите новую.');
 }

@@ -1,3 +1,4 @@
+import { expansionProfiles } from './expansion-profiles.js';
 import { buildBoardRearIO } from './rear-io.js';
 
 // Millimetres measured proportionally on each model's front photograph.
@@ -13,6 +14,7 @@ export const motherboardProfiles = {
   'mb-asus-b760m-k-d4': profile('mb-asus-b760m-k-d4', { width: 211, cpuX: 119, cpuY: 80, ramX: 186, ramTop: 26, dimmXs: [177.5,186], pcieY: 160, atxX: 204, atxY: 106, epsX: 49, epsY: 9, socket: 'LGA1700', silver: true, heatsinks: [[48,73,20,112,16],[167,201,34,34,8]], m2: [[100,143],[101,209]], pci: [[160,89],[190,24],[223,24]], battery: [24,184] }),
   'mb-asus-b650m-r': profile('mb-asus-b650m-r', { width: 221, height: 236, cpuX: 122, cpuY: 88, ramX: 192, ramTop: 24, dimmXs: [183.5,192], pcieY: 173, atxX: 214, atxY: 108, epsX: 46, epsY: 8, socket: 'AM5', silver: true, heatsinks: [[47,72,29,106,20],[187,203,34,36,9]], m2: [[104,157],[104,209]], pci: [[173,89],[216,24]], battery: [46,205] }),
   'mb-gigabyte-b650m-d3hp-ax': profile('mb-gigabyte-b650m-d3hp-ax', { cpuX: 127, cpuY: 83, ramX: 218, ramTop: 25, dimmXs: [193,201.3,209.6,217.9], pcieY: 159, atxX: 237, atxY: 105, epsX: 44, epsY: 8, socket: 'AM5', heatsinks: [[45,62,40,98,22],[100,184,97,21,7],[187,197,36,37,11]], m2: [[101,143],[100,184]], pci: [[159,89],[217,89],[193,24]], battery: [38,183] }),
+  ...expansionProfiles.motherboard,
 };
 
 export function buildMotherboard(ctx, part) {

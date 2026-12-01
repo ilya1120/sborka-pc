@@ -1,4 +1,5 @@
 import { additionalProducts } from './catalog-expansion.js';
+import { catalogExpansion80 } from './catalog-expansion-80.js';
 
 export const categories = [
   { id: 'cpu', name: 'Процессор', short: 'CPU', icon: 'cpu' },
@@ -47,6 +48,7 @@ export const initialProducts = [
   product('cooler-ag400-white', 'cooler', 'DeepCool AG400 WH ARGB', 'DeepCool', 3490, 'Белая версия башенного кулера с адресной подсветкой.', { sockets: ['AM5', 'LGA1700'], height: 150, cooling_watts: 180, tdp: 4 }, { color: '#e6e8eb', rgb: true }),
   product('cooler-ak400', 'cooler', 'DeepCool AK400', 'DeepCool', 2990, 'Башенный кулер с алюминиевым радиатором и чёрным вентилятором.', { sockets: ['AM5', 'LGA1700'], height: 155, cooling_watts: 180, tdp: 4 }, { color: '#30363a' }),
   ...additionalProducts,
+  ...catalogExpansion80,
 ];
 
 export const defaultBuild = Object.fromEntries(categories.map(category => [
@@ -67,4 +69,6 @@ export const specLabels = {
   cooling_watts: 'Отвод тепла, Вт', width: 'Ширина, мм', depth: 'Глубина, мм',
   case_fans: 'Вентиляторы в комплекте', front_fans: 'Вентиляторы спереди', rear_fans: 'Вентиляторы сзади',
   fan_diameter: 'Диаметр вентилятора, мм', heatpipes: 'Тепловые трубки',
+  thickness: 'Толщина, мм', drive_type: 'Тип накопителя', power_connectors: 'Разъёмы питания',
+  modular: 'Съёмные кабели', latency: 'Тайминги', write: 'Запись, МБ/с',
 };
