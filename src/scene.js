@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { buildDetailedPC } from './scene-model.js';
 import { categories } from './catalog.js';
 
@@ -97,6 +100,15 @@ export class PCScene {
     this.rgbLight = new THREE.PointLight(this.rgbColor, 0, 6, 2);
     this.rgbLight.position.set(0.3, 0.4, 1);
     this.scene.add(this.rgbLight);
+    // Свечение светодиодов: bloom поверх сцены, только когда ПК включён.
+    this.composer = null;
+    try {
+      this.composer = new EffectComposer(this.renderer);
+      this.composer.addPass(new RenderPass(this.scene, this.camera));
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.25, 0.75, 0.82);
+      this.composer.addPass(this.bloom);
+      this.composer.setPixelRatio(this.renderer.getPixelRatio());
+    } catch { this.composer = null; this.bloom = null; }
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), material('#161c1d', 0.15, 0.8));
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -2.11;
@@ -442,6 +454,7 @@ export class PCScene {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
+    this.composer?.setSize(width, height);
   }
   animate() {
     const delta = Math.min(this.clock.getDelta(), 0.05);
@@ -497,7 +510,8 @@ export class PCScene {
       this.glassMaterial.envMapIntensity = this.powered ? 1.15 : 0.7;
     }
     this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    if (this.bloom) this.bloom.strength = this.powered ? 0.85 : 0.22;
+    if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
     this.trackFrameRate(delta);
   }
 

@@ -108,6 +108,27 @@ test('Режим «только кабели» скрывает детали и 
   assert.equal(shell.visible, true);
 }));
 
+test('Кулеры строятся по своим архетипам: башня, двухбашенный, низкий профиль, СЖО', () => withCanvas(() => {
+  const cases = [
+    ['clr-exegate-ex293439rus', 'tower'],
+    ['clr-deepcool-ak620', 'tower'],
+    ['cooler-id-is-40-xt', 'low'],
+    ['cooler-deepcool-le360-v2', 'aio'],
+  ];
+  for (const [id, kind] of cases) {
+    const view = createView();
+    const cooler = initialProducts.find(item => item.id === id);
+    assert.ok(cooler, id);
+    buildDetailedPC(view, { ...defaults(), cooler });
+    const group = view.model.children.find(item => item.userData.category === 'cooler');
+    assert.equal(group.userData.kind, kind, id);
+    const size = new THREE.Box3().setFromObject(group).getSize(new THREE.Vector3());
+    assert.ok(size.length() < 10, `${id}: ${size.length()}`);
+    assert.ok(size.z > 0, `${id} имеет высоту`);
+    dispose(view);
+  }
+}));
+
 test('Пошаговая сборка идёт от корпуса к накопителю и не запускается дважды', () => withCanvas(() => {
   const view = createView();
   for (const category of ['case', 'motherboard', 'cpu', 'ram', 'cooler', 'gpu', 'psu', 'storage']) {

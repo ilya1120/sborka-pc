@@ -1716,17 +1716,16 @@ export const catalogExpansion80 = [
  "name": "EXEGATE EX293439RUS",
  "brand": "EXEGATE",
  "price": 3290,
- "description": "Фотография и цена соответствуют карточке товара в Ситилинке. Характеристики приведены по названию модели и требуют сверки с производителем.",
+ "description": "Серверный кулер для LGA 3647 (narrow ILM): 60-мм вентилятор, четыре тепловые трубки, отвод тепла до 205 Вт по карточке магазина.",
  "specs": {
   "sockets": [
-   "AM4",
-   "AM5",
-   "LGA1700"
+   "LGA3647"
   ],
   "height": 145,
-  "cooling_watts": 180,
+  "cooling_watts": 205,
   "tdp": 4,
-  "heatpipes": 4
+  "heatpipes": 4,
+  "fan_diameter": 60
  },
  "appearance": {
   "color": "#25282c",
