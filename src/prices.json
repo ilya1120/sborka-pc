@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T04:26:48.757Z",
+ "updatedAt": "2026-12-05T12:06:34.556Z",
  "source": "Citilink",
  "prices": {
   "mb-gigabyte-b650-eagle-ax": {
@@ -91,7 +91,7 @@
    "source": "Citilink",
    "url": "https://www.citilink.ru/product/nakopitel-ssd-kingston-pcie-4-0-x4-1tb-snv3s-1000g-nv3-m-2-2280-2054925/",
    "checkedAt": "2026-12-01T20:43:29.396Z",
-   "lastError": "HTTP 429"
+   "lastError": "HTTP 503"
   },
   "hdd-seagate-barracuda-2tb": {
    "price": 14990,
